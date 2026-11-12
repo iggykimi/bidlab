@@ -88,7 +88,7 @@ test("E06 incomplete rivals or groups yield unknown without losing economics", a
   await expect(page.getByTestId("profit-net")).toContainText("22.419,20");
 
   await page.getByTestId("rivals-complete").check();
-  await page.getByText("Opciones avanzadas").click();
+  await page.getByText("¿Algún rival es de la misma empresa?").click();
   await page.getByTestId("groups-confirmed").uncheck();
   await expect(page.getByTestId("anomaly-status")).toContainText("Sin determinar");
   await expect(page.getByTestId("economic-score")).toContainText("46,4 de 49");

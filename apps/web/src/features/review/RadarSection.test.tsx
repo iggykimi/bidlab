@@ -46,8 +46,8 @@ function render(report: ConsistencyReport): string {
 describe("RadarSection", () => {
   it("shows an honest empty state plus the labeled synthetic example", () => {
     const html = render({ items: [], synthetic_example: SYNTHETIC });
-    expect(html).toContain("Sin pares comparables");
-    expect(html).toContain("Ejemplo sintético");
+    expect(html).toContain("Ninguna contradicción por ahora.");
+    expect(html).toContain("Ejemplo inventado");
     expect(html).toContain("doc-sintetico-pcap");
     expect(html).toContain("Página 3");
     expect(html).toContain("no salen de tus documentos");
@@ -55,11 +55,11 @@ describe("RadarSection", () => {
 
   it("shows both evidences and the question for a real mismatch", () => {
     const html = render({ items: [REAL_ITEM], synthetic_example: SYNTHETIC });
-    expect(html).not.toContain("Sin pares comparables");
+    expect(html).not.toContain("Ninguna contradicción por ahora.");
     expect(html).toContain("Presupuesto sin impuestos");
     expect(html).toContain("¿Hablan del mismo importe?");
     expect(html).toContain("Página 2");
     expect(html).toContain("Página 3");
-    expect(html).toContain("Ejemplo sintético");
+    expect(html).toContain("Ejemplo inventado");
   });
 });

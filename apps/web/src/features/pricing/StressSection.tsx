@@ -508,7 +508,7 @@ export function StressSection({ state }: Props) {
                 />
               </label>
               <label className={labelCls}>
-                <span className="font-medium">Rival A · precio sin impuestos en € (supuesto)</span>
+                <span className="font-medium">Precio del rival A sin impuestos en € (supuesto)</span>
                 <input
                   type="text"
                   inputMode={PRECIO_INPUT_MODE}
@@ -518,7 +518,7 @@ export function StressSection({ state }: Props) {
                 />
               </label>
               <label className={labelCls}>
-                <span className="font-medium">Rival B · precio sin impuestos en € (supuesto)</span>
+                <span className="font-medium">Precio del rival B sin impuestos en € (supuesto)</span>
                 <input
                   type="text"
                   inputMode={PRECIO_INPUT_MODE}
@@ -535,7 +535,7 @@ export function StressSection({ state }: Props) {
                 onChange={(e) => updateDraft(d.key, { complete: e.target.checked })}
                 className="mt-1"
               />
-              <span>Tomar estos como todos los rivales (supuesto)</span>
+              <span>Son todos los rivales que se presentan (supuesto)</span>
             </label>
             <label className="flex items-start gap-2 text-sm">
               <input

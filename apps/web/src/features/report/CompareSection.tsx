@@ -313,7 +313,7 @@ export function CompareSection({ summaries, scoreMax }: Props) {
                   aria-label={`Comparar ${s.name}`}
                 />
                 <span>
-                  <strong>{s.name}</strong> · {formatEurosExact(s.price_net)} · guardado{" "}
+                  <strong>{s.name}</strong>: {formatEurosExact(s.price_net)}, guardada el{" "}
                   {formatFechaNormal(s.created_at)}
                 </span>
               </label>

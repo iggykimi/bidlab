@@ -36,9 +36,9 @@ test("radar shows no comparable pairs and a labeled synthetic example", async ({
   await createBareTender(page, `Radar propio ${tag}`, `RADAR/${tag}`);
 
   await openTab(page, "Revisar");
-  await expect(page.getByTestId("radar-empty")).toContainText("Sin pares comparables");
+  await expect(page.getByTestId("radar-empty")).toContainText("Ninguna contradicción por ahora.");
 
-  await expect(page.getByTestId("radar-synthetic-badge")).toContainText("Ejemplo sintético");
+  await expect(page.getByTestId("radar-synthetic-badge")).toContainText("Ejemplo inventado");
   const card = page.getByTestId("radar-synthetic");
   await expect(card).toContainText("Duración en meses");
   await expect(card).toContainText("Página 2");

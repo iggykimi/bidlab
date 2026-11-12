@@ -276,7 +276,7 @@ export function ReviewTab({ workspace }: Props) {
             <p className="font-semibold">Ya guardamos tu revisión {approvedRevision}.</p>
             <p className="mt-1">
               <Button data-testid="review-go-pricing" onClick={() => goTab("precio")} className="mt-2">
-                Ir a Precio
+                Prueba precios
               </Button>
             </p>
           </div>
@@ -536,16 +536,16 @@ export function ReviewTab({ workspace }: Props) {
       <Card aria-label="Historial de revisiones">
         <h2>¿Qué aprobaste hasta ahora?</h2>
         <p className="mt-1 text-sm text-muted">
-          Revisión actual: {workspace.interpretation_revision}. Solo ves lo que apruebas en este navegador.
+          Revisión actual: {workspace.interpretation_revision}. Aquí solo ves lo que aprobaste en este navegador.
         </p>
         {history.length === 0 ? (
-          <p className="mt-2 text-sm">Aún no apruebas ninguna revisión aquí.</p>
+          <p className="mt-2 text-sm">Aún no has aprobado ninguna versión.</p>
         ) : (
           <ul className="mt-2 space-y-2 text-sm">
             {[...history].reverse().map((entry, i) => (
               <li key={`${entry.revision}-${i}`} className="rounded-lg border border-line p-3">
                 <p>
-                  <strong>Revisión {entry.revision}</strong> · {formatFechaNormal(entry.createdAt)}
+                  <strong>Revisión {entry.revision}</strong>, del {formatFechaNormal(entry.createdAt)}
                 </p>
                 <p className="mt-1">Motivo: {entry.reason}</p>
               </li>
@@ -560,7 +560,7 @@ export function ReviewTab({ workspace }: Props) {
 
       <p className="text-sm">
         <Link to="?tab=precio" className="font-semibold text-primary underline hover:text-primary-ink">
-          Ir a Precio
+          Prueba precios
         </Link>
       </p>
     </div>

@@ -120,7 +120,7 @@ describe("buildDecisionTrace", () => {
       })
     );
     expect(steps.map((s) => s.id)).toEqual(["source", "extract", "review", "evaluate", "decide"]);
-    expect(steps[0]).toMatchObject({ state: "complete", detail: "pliego.pdf · 2 páginas" });
+    expect(steps[0]).toMatchObject({ state: "complete", detail: "pliego.pdf, 2 páginas." });
     expect(steps[1]).toMatchObject({ state: "manual", detail: "Prueba simulada." });
     expect(steps[2]).toMatchObject({ state: "complete", detail: "Fórmula aprobada (rev. 3)." });
     expect(steps[3]).toMatchObject({ state: "complete", detail: "1 prueba guardada." });

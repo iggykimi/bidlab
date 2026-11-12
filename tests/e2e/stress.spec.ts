@@ -35,9 +35,9 @@ test("narrow grid runs, selects and applies a rebate", async ({ page }) => {
   await expect(section.getByRole("status")).toContainText("Esta malla prueba 3 rebajas.");
   await section.getByLabel("Tu coste sin impuestos en € (coma o punto)").fill("80000,00");
   await section.getByLabel("Periodo en meses").fill("24");
-  await section.getByLabel("Rival A · precio sin impuestos en €").fill("110000,00");
-  await section.getByLabel("Rival B · precio sin impuestos en €").fill("115000,00");
-  await section.getByLabel("Tomar estos como todos los rivales").check();
+  await section.getByLabel("Precio del rival A sin impuestos en €").fill("110000,00");
+  await section.getByLabel("Precio del rival B sin impuestos en €").fill("115000,00");
+  await section.getByLabel("Son todos los rivales que se presentan").check();
   await section.getByLabel("Cada rival es de una empresa distinta").check();
   await section.getByLabel("Puntos por precio mínimos").fill("40");
   await section.getByLabel("Beneficio mínimo en € (coma o punto)").fill("1000");
@@ -89,8 +89,8 @@ test("company change marks the grid stale with its timestamp", async ({ page }) 
   await section.getByLabel("Paso de la malla en tanto por ciento").fill("5");
   await section.getByLabel("Tu coste sin impuestos en € (coma o punto)").fill("80000,00");
   await section.getByLabel("Periodo en meses").fill("24");
-  await section.getByLabel("Rival A · precio sin impuestos en €").fill("110000,00");
-  await section.getByLabel("Rival B · precio sin impuestos en €").fill("115000,00");
+  await section.getByLabel("Precio del rival A sin impuestos en €").fill("110000,00");
+  await section.getByLabel("Precio del rival B sin impuestos en €").fill("115000,00");
   await section.getByLabel("Puntos por precio mínimos").fill("40");
   await section.getByLabel("Beneficio mínimo en € (coma o punto)").fill("1000");
   await section.getByTestId("stress-run").click();
@@ -118,8 +118,8 @@ test("editing inputs after a run marks it stale and blocks apply", async ({ page
   await section.getByLabel("Paso de la malla en tanto por ciento").fill("5");
   await section.getByLabel("Tu coste sin impuestos en € (coma o punto)").fill("80000,00");
   await section.getByLabel("Periodo en meses").fill("24");
-  await section.getByLabel("Rival A · precio sin impuestos en €").fill("110000,00");
-  await section.getByLabel("Rival B · precio sin impuestos en €").fill("115000,00");
+  await section.getByLabel("Precio del rival A sin impuestos en €").fill("110000,00");
+  await section.getByLabel("Precio del rival B sin impuestos en €").fill("115000,00");
   await section.getByLabel("Puntos por precio mínimos").fill("40");
   await section.getByLabel("Beneficio mínimo en € (coma o punto)").fill("1000");
   await section.getByTestId("stress-run").click();
@@ -162,8 +162,8 @@ test("selection shows the cost ceiling with its disclaimers", async ({ page }) =
   await section.getByLabel("Paso de la malla en tanto por ciento").fill("0.5");
   await section.getByLabel("Tu coste sin impuestos en € (coma o punto)").fill("80000,00");
   await section.getByLabel("Periodo en meses").fill("24");
-  await section.getByLabel("Rival A · precio sin impuestos en €").fill("106502,40");
-  await section.getByLabel("Rival B · precio sin impuestos en €").fill("112419,20");
+  await section.getByLabel("Precio del rival A sin impuestos en €").fill("106502,40");
+  await section.getByLabel("Precio del rival B sin impuestos en €").fill("112419,20");
   await section.getByLabel("Puntos por precio mínimos").fill("47");
   await section.getByLabel("Beneficio mínimo en € (coma o punto)").fill("8000");
   await section.getByTestId("stress-run").click();
@@ -189,14 +189,14 @@ test("duplicate hypothesis labels do not collapse the mesh", async ({ page }) =>
   await section.getByLabel("Etiqueta").nth(0).fill("Duplicada");
   await section.getByLabel("Tu coste sin impuestos en \u20ac (coma o punto)").nth(0).fill("80000,00");
   await section.getByLabel("Periodo en meses").nth(0).fill("24");
-  await section.getByLabel("Rival A \u00b7 precio sin impuestos en \u20ac").nth(0).fill("110000,00");
-  await section.getByLabel("Rival B \u00b7 precio sin impuestos en \u20ac").nth(0).fill("115000,00");
+  await section.getByLabel("Precio del rival A sin impuestos en \u20ac").nth(0).fill("110000,00");
+  await section.getByLabel("Precio del rival B sin impuestos en \u20ac").nth(0).fill("115000,00");
   await section.getByRole("button", { name: "A\u00f1adir hip\u00f3tesis" }).click();
   await section.getByLabel("Etiqueta").nth(1).fill("Duplicada");
   await section.getByLabel("Tu coste sin impuestos en \u20ac (coma o punto)").nth(1).fill("90000,00");
   await section.getByLabel("Periodo en meses").nth(1).fill("24");
-  await section.getByLabel("Rival A \u00b7 precio sin impuestos en \u20ac").nth(1).fill("100000,00");
-  await section.getByLabel("Rival B \u00b7 precio sin impuestos en \u20ac").nth(1).fill("105000,00");
+  await section.getByLabel("Precio del rival A sin impuestos en \u20ac").nth(1).fill("100000,00");
+  await section.getByLabel("Precio del rival B sin impuestos en \u20ac").nth(1).fill("105000,00");
   await section.getByLabel("Puntos por precio m\u00ednimos").fill("40");
   await section.getByLabel("Beneficio m\u00ednimo en \u20ac (coma o punto)").fill("1000");
   await section.getByTestId("stress-run").click();
@@ -221,8 +221,8 @@ test("heatmap minimap expands to all hypotheses on demand", async ({ page }) => 
     await section.getByLabel("Etiqueta").nth(i).fill(`Mini ${i + 1}`);
     await section.getByLabel("Tu coste sin impuestos en \u20ac (coma o punto)").nth(i).fill("80000,00");
     await section.getByLabel("Periodo en meses").nth(i).fill("24");
-    await section.getByLabel("Rival A \u00b7 precio sin impuestos en \u20ac").nth(i).fill("110000,00");
-    await section.getByLabel("Rival B \u00b7 precio sin impuestos en \u20ac").nth(i).fill("115000,00");
+    await section.getByLabel("Precio del rival A sin impuestos en \u20ac").nth(i).fill("110000,00");
+    await section.getByLabel("Precio del rival B sin impuestos en \u20ac").nth(i).fill("115000,00");
   }
   await section.getByLabel("Puntos por precio m\u00ednimos").fill("40");
   await section.getByLabel("Beneficio m\u00ednimo en \u20ac (coma o punto)").fill("1000");

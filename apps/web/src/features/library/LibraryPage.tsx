@@ -151,19 +151,21 @@ export function LibraryPage() {
     <main id="main" className="wrap" tabIndex={-1}>
       <div className="stack">
         <div>
-          <p className="eyebrow">Cartera de trabajo</p>
           <h1>Tus licitaciones</h1>
           <p className="muted intro-width">
-            Expedientes guardados en este equipo. Carga el ejemplo de Tías para practicar el
-            recorrido completo.
+            Las licitaciones que has guardado en este ordenador. Abre una para decidir si te
+            presentas y con qué precio.
           </p>
         </div>
 
-        <section className="inset" aria-labelledby="demo-title">
+        <section className="surface library-demo" aria-labelledby="demo-title">
           <div className="row between">
-            <div>
-              <h2 id="demo-title">Prueba el recorrido con Tías</h2>
-              <p className="last">Regla revisada. Costes y rivales inventados para practicar.</p>
+            <div className="intro-width">
+              <h2 id="demo-title">¿Quieres practicar antes?</h2>
+              <p className="last">
+                Carga el ejemplo de Tías (Lanzarote), una licitación real con su fórmula de
+                puntos revisada. Tu coste y los precios de los rivales son inventados.
+              </p>
             </div>
             <div className="row">
               <Button data-testid="demo-load" onClick={handleDemoLoad} disabled={loadingDemo}>
@@ -186,16 +188,16 @@ export function LibraryPage() {
         </section>
 
         <section className="surface" aria-label="Biblioteca local">
-          <h2 id="list-title">Explora tu biblioteca</h2>
+          <h2 id="list-title">Busca en tus licitaciones</h2>
           <div className="toolbar single">
             <label>
-              Buscar licitación
+              Nombre, expediente o código CPV
               <input
                 type="search"
                 data-testid="library-search"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                placeholder="Tías, 79411000…"
+                placeholder="Por ejemplo: Tías"
                 autoComplete="off"
               />
             </label>
@@ -212,7 +214,7 @@ export function LibraryPage() {
           {tendersQuery.isError && (
             <div className="mt-4">
               <p role="alert" className="text-error" title={errorCode(tendersQuery.error) ?? undefined}>
-                No pudimos cargar la biblioteca. Comprueba que el programa está en marcha y pulsa Reintentar.
+                No pudimos cargar tus licitaciones. Comprueba que el programa está en marcha y pulsa Reintentar.
               </p>
               <Button variant="secondary" onClick={() => void tendersQuery.refetch()} className="mt-2">
                 Reintentar
@@ -223,20 +225,23 @@ export function LibraryPage() {
             <ul className="tenders">
               <li>
                 <div>
-                  <h3>No encontramos esa licitación.</h3>
-                  <p>Conservamos tu búsqueda para que puedas corregirla.</p>
+                  <h3>Ninguna licitación coincide con «{q}».</h3>
+                  <p>Revisa cómo lo has escrito o borra la búsqueda para ver todas.</p>
                   <Button variant="secondary" onClick={clearSearch}>
-                    Limpiar búsqueda
+                    Borrar la búsqueda
                   </Button>
                 </div>
               </li>
             </ul>
           )}
           {tendersQuery.isSuccess && total === 0 && q === "" && (
-            <p className="mt-4">Sin resultados. Carga el ejemplo para empezar.</p>
+            <p className="mt-4">
+              Aún no tienes licitaciones guardadas. Carga el ejemplo de arriba o crea una con
+              «Nueva licitación».
+            </p>
           )}
           {tendersQuery.isSuccess && total > 0 && items.length === 0 && (
-            <p className="mt-2">Esta página está vacía.</p>
+            <p className="mt-2">Esta página de la lista está vacía. Vuelve a la página 1.</p>
           )}
           {items.length > 0 && (
             <ul className="tenders">
@@ -244,19 +249,19 @@ export function LibraryPage() {
                 <li key={t.id}>
                   <div>
                     <h3>{t.title}</h3>
-                    {isOwnTender(t) && <Badge data-testid="own-badge">Tuya</Badge>}{" "}
-                    <small>
-                      Expediente {t.external_id} · CPV {t.cpv_codes.join(", ") || "sin determinar"}
-                    </small>
-                    <br />
-                    <span className="tag">{estadoPublicacion(t.status_raw)}</span>{" "}
-                    <small>{t.contracting_body}</small>
+                    <p className="tender-body">{t.contracting_body}</p>
+                    <p className="tender-meta">
+                      <span className="tag">{estadoPublicacion(t.status_raw)}</span>
+                      {isOwnTender(t) && <Badge data-testid="own-badge">Tuya</Badge>}
+                      <small>Expediente {t.external_id}</small>
+                      <small>CPV {t.cpv_codes.join(", ") || "sin determinar"}</small>
+                    </p>
                   </div>
                   <div className="amount">
                     {t.pbl_net ? formatEurosHeadline(t.pbl_net) : "sin determinar"}
                     <br />
                     <small>
-                      Presupuesto neto
+                      Presupuesto de salida
                       {t.pbl_net
                         ? ` sin ${nombreImpuesto(t.scopes[0]?.basis.tax_kind ?? "unknown")}`
                         : ""}
@@ -274,8 +279,8 @@ export function LibraryPage() {
             </ul>
           )}
           {tendersQuery.isSuccess && totalPages > 1 && (
-            <nav aria-label="Páginas de la biblioteca" className="pagination">
-              <span>{rangeText} · </span>
+            <nav aria-label="Páginas de la lista" className="pagination">
+              <span>{rangeText}</span>
               <Button
                 variant="secondary"
                 data-testid="library-prev"
@@ -300,8 +305,8 @@ export function LibraryPage() {
         </section>
 
         <p className="notice">
-          Los estados publicados son los guardados en este equipo. Comprueba el estado y la versión
-          vigentes del expediente en su fuente oficial antes de preparar una oferta.
+          El estado de cada licitación es el del día en que la guardaste. Antes de preparar tu
+          oferta, comprueba en la web oficial que sigue abierta y sin cambios.
         </p>
       </div>
     </main>

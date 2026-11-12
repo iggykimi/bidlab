@@ -130,7 +130,7 @@ function ScenarioDetail({
   return (
     <div className="mt-2 grid gap-2 text-sm" data-testid="scenario-detail">
       <p>
-        <strong>{scenario.name}</strong> · guardado {formatFechaNormal(scenario.created_at)}
+        <strong>{scenario.name}</strong>, guardada el {formatFechaNormal(scenario.created_at)}
       </p>
       <div>
         <Button variant="secondary" data-testid="open-as-copy" onClick={() => onOpenAsCopy(scenario)}>
@@ -469,10 +469,10 @@ export function ReportTab({ workspace }: Props) {
       <section aria-label="Informe bloqueado" className="surface">
         <h2>¿Por qué no ves el informe?</h2>
         <p className="mt-2 text-sm">
-          Aún no apruebas la fórmula de puntos. Sin fórmula aprobada no hay pruebas que guardar.
+          Aún no has aprobado la fórmula de puntos. Sin ella no hay pruebas que guardar.
         </p>
         <Button data-testid="report-go-review" onClick={() => goTab("revisar")} className="mt-3">
-          Ir a Revisar
+          Revisa tu fórmula
         </Button>
       </section>
     );
@@ -481,7 +481,7 @@ export function ReportTab({ workspace }: Props) {
   return (
     <div className="grid gap-4 [&>*]:min-w-0">
       <section aria-label="Escenarios guardados" className="surface">
-        <h2>Paso 1 · Abre una prueba guardada</h2>
+        <h2>Paso 1. Elige una prueba guardada</h2>
         {scenariosQuery.isPending && (
           <p className="mt-2 text-sm" role="status">
             Cargando tus pruebas guardadas…
@@ -490,7 +490,7 @@ export function ReportTab({ workspace }: Props) {
         {scenariosQuery.isError && (
           <div className="mt-2">
             <p role="alert" className="text-sm text-error">
-              No pudimos cargar tus pruebas guardadas.
+              No pudimos cargar tus pruebas guardadas. Pulsa Reintentar.
             </p>
             <Button variant="secondary" className="mt-2" onClick={() => scenariosQuery.refetch()}>
               Reintentar
@@ -500,11 +500,11 @@ export function ReportTab({ workspace }: Props) {
         {scenariosQuery.data && scenarioItems.length === 0 && (
           <div className="mt-2 text-sm">
             <p>
-              Todavía no has guardado ninguna prueba. Una prueba es una rebaja con unos rivales
+              Aún no has guardado ninguna prueba. Una prueba es una rebaja con unos rivales
               concretos. Guárdala en Precio y aparecerá aquí.
             </p>
             <Button data-testid="go-pricing" onClick={goPricing} className="mt-3">
-              Ir a Precio
+              Prueba precios
             </Button>
           </div>
         )}
@@ -523,7 +523,7 @@ export function ReportTab({ workspace }: Props) {
                 >
                   Abrir prueba <strong>{entry.name || "sin nombre"}</strong>
                   <span className="block text-xs text-muted">
-                    Guardado {formatFechaNormal(entry.created_at)}
+                    Guardada el {formatFechaNormal(entry.created_at)}
                   </span>
                 </button>
               </li>
@@ -542,9 +542,10 @@ export function ReportTab({ workspace }: Props) {
       </section>
 
       <section aria-label="Nuevo informe" className="surface">
-        <h2>Paso 2 · Decide y crea tu informe</h2>
+        <h2>Paso 2. Decide y crea el informe</h2>
         <p className="mt-1 text-sm text-muted" data-testid="report-draft-state">
-          Borrador (sin archivar). Tú decides: elige una opción, escribe tu nota y crea el informe.
+          Borrador: aún no has creado este informe. Elige tu decisión, añade una nota si quieres y
+          pulsa «Crear informe».
         </p>
         <fieldset className="mt-3">
           <legend className="text-sm font-medium">¿Qué has decidido?</legend>
@@ -564,7 +565,7 @@ export function ReportTab({ workspace }: Props) {
           </div>
         </fieldset>
         <label className="mt-3 block text-sm">
-          <span className="font-medium">Tus notas (saldrán tal cual en el informe)</span>
+          <span className="font-medium">Tu nota (sale tal cual en el informe)</span>
           <textarea
             data-testid="report-note-input"
             value={note}
@@ -575,10 +576,10 @@ export function ReportTab({ workspace }: Props) {
           />
         </label>
         <Button data-testid="export-report" onClick={handleExport} disabled={exporting} className="mt-3">
-          {exporting ? "Creando…" : "Crear informe"}
+          {exporting ? "Creando el informe…" : "Crear informe"}
         </Button>
         {!selectedScenario && (
-          <p className="mt-2 text-sm">Primero abre una prueba guardada de la lista de arriba.</p>
+          <p className="mt-2 text-sm">Antes elige una prueba guardada en el paso 1.</p>
         )}
         {exportError && (
           <p role="alert" title={exportRawError ?? undefined} className="mt-2 text-sm text-error">
@@ -586,7 +587,7 @@ export function ReportTab({ workspace }: Props) {
           </p>
         )}
         <div className="mt-3 border-t border-line pt-3">
-          <h3 className="text-sm font-semibold">Paso 3 · Imprime o guarda en PDF</h3>
+          <h3>Paso 3. Imprime o guarda en PDF</h3>
           <Button
             variant="secondary"
             data-testid="print-report"
@@ -594,18 +595,18 @@ export function ReportTab({ workspace }: Props) {
             disabled={!reportQuery.data}
             className="mt-2"
           >
-            Imprimir / guardar en PDF
+            Imprimir o guardar en PDF
           </Button>
           {reportQuery.data && (
             <p className="mt-1 text-sm text-muted">
-              Se abre el diálogo de impresión: elige «Guardar como PDF».
+              Se abre la ventana de imprimir. Para un PDF, elige «Guardar como PDF».
             </p>
           )}
           {!reportQuery.data && (
             <p className="mt-1 text-sm text-muted">
               {reportItems.length > 0
-                ? "Abre un informe de la lista de abajo para imprimirlo o guardarlo en PDF."
-                : "Crea tu informe para imprimirlo o guardarlo en PDF."}
+                ? "Abre un informe de la lista de abajo para imprimirlo."
+                : "Crea el informe para poder imprimirlo."}
             </p>
           )}
         </div>
@@ -613,9 +614,9 @@ export function ReportTab({ workspace }: Props) {
 
       {reportsQuery.isError && (
         <section aria-label="Informes archivados" className="surface">
-          <h2>Informes archivados</h2>
+          <h2>Tus informes</h2>
           <p role="alert" className="mt-2 text-sm text-error">
-            No pudimos cargar tus informes.
+            No pudimos cargar tus informes. Pulsa Reintentar.
           </p>
           <Button variant="secondary" className="mt-2" onClick={() => reportsQuery.refetch()}>
             Reintentar
@@ -624,7 +625,7 @@ export function ReportTab({ workspace }: Props) {
       )}
       {reportItems.length > 0 && (
         <section aria-label="Informes archivados" className="surface">
-          <h2>Informes archivados</h2>
+          <h2>Tus informes</h2>
           <ul className="mt-2 space-y-2">
             {reportItems.map((entry) => (
               <li key={entry.id}>
@@ -637,9 +638,9 @@ export function ReportTab({ workspace }: Props) {
                     selectedReport === entry.id ? "border-primary bg-primary-soft" : "border-line"
                   )}
                 >
-                  Abrir informe · <strong>{entry.scenario_name}</strong> · {decisionEs(entry.decision)}
+                  Abrir informe de <strong>{entry.scenario_name}</strong>: {decisionEs(entry.decision).toLowerCase()}
                   <span className="block text-xs text-muted">
-                    Creado {formatFechaNormal(entry.created_at)}
+                    Creado el {formatFechaNormal(entry.created_at)}
                   </span>
                 </button>
               </li>

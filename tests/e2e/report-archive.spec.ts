@@ -39,7 +39,7 @@ test("archive decision is never pre-filled", async ({ page }) => {
   await saveNamed(page, "10", `Archivo A ${tag}`, "106.502,40");
   await page.getByRole("link", { name: "Verla en el informe" }).click();
 
-  await expect(page.getByTestId("report-draft-state")).toContainText("Borrador (sin archivar)");
+  await expect(page.getByTestId("report-draft-state")).toContainText("Borrador: aún no has creado este informe.");
   await expect(page.getByRole("radio", { name: "Seguir estudiándola" })).not.toBeChecked();
   await expect(page.getByRole("radio", { name: "Preparar oferta" })).not.toBeChecked();
   await expect(page.getByRole("radio", { name: "Descartarla" })).not.toBeChecked();

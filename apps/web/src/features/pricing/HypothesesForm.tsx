@@ -98,7 +98,7 @@ export function DiscountSection({ state }: Props) {
         </p>
       )}
       <p className="mt-2 text-xs text-muted">
-        Puedes simular rebajas de 0 a 40 %.{" "}
+        Puedes probar rebajas de 0 a 40 %.{" "}
         {pending && (
           <span data-testid="updating">
             Actualizando…
@@ -119,17 +119,17 @@ export function DiscountSection({ state }: Props) {
 /** Demo shortcuts, kept apart from the rebate control so «Guardar» sits right under it. */
 export function ExamplePresetsSection({ state }: Props) {
   return (
-    <Card aria-label="Explora el ejemplo">
+    <Card aria-label="Atajos del ejemplo">
       <fieldset className="example-presets">
-        <legend>Explora el ejemplo</legend>
+        <legend>Atajos del ejemplo</legend>
         <p className="text-sm text-muted">
-          Cambia los supuestos con un clic. Mantienes tu coste y tus pruebas guardadas.
+          Cada atajo cambia la rebaja o los rivales. Tu coste y tus pruebas guardadas no cambian.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {[
-            { pct: 10, label: "10 % · Comparar", id: "demo-case-10" },
-            { pct: 15, label: "15 % · Comparar", id: "demo-case-15" },
-            { pct: 30, label: "30 % · Revisar costes", id: "demo-case-30" },
+            { pct: 10, label: "Rebaja del 10 %", id: "demo-case-10" },
+            { pct: 15, label: "Rebaja del 15 %", id: "demo-case-15" },
+            { pct: 30, label: "Rebaja del 30 %", id: "demo-case-30" },
           ].map((example) => (
             <Button
               key={example.id}
@@ -145,11 +145,12 @@ export function ExamplePresetsSection({ state }: Props) {
             data-testid="demo-case-incomplete"
             onClick={() => state.applyHypotheses({ ...DEFAULTS, complete: false })}
           >
-            Rivales incompletos
+            Faltan rivales
           </Button>
         </div>
         <p className="mt-2 text-sm text-muted">
-          Supones dos rivales: {formatEurosExact(DEFAULTS.rivalAPrice)} y {formatEurosExact(DEFAULTS.rivalBPrice)}. Ningún acceso guarda una prueba.
+          Los dos rivales del ejemplo ofertan {formatEurosExact(DEFAULTS.rivalAPrice)} y{" "}
+          {formatEurosExact(DEFAULTS.rivalBPrice)}. Un atajo no guarda ninguna prueba.
         </p>
       </fieldset>
     </Card>
@@ -161,9 +162,11 @@ export function HypothesesForm({ state }: Props) {
   const result = state.resultStale ? null : state.result;
   const impuesto = nombreImpuesto(state.scope?.basis.tax_kind ?? "unknown");
   return (
-    <Card aria-label="Prueba con precios de rivales">
-      <h2>Prueba con precios de rivales</h2>
-      <p className="mt-1 text-sm text-muted">Empiezan inventados. Pon los que creas probables.</p>
+    <Card aria-label="Precios de los rivales">
+      <h2>¿Cuánto ofertarán tus rivales?</h2>
+      <p className="text-sm text-muted">
+        Escribe los precios que crees probables. BidLab no adivina rivales: usa los tuyos.
+      </p>
       <label className="mt-3 flex items-start gap-2 text-sm">
         <input
           type="checkbox"
@@ -172,14 +175,14 @@ export function HypothesesForm({ state }: Props) {
           className="mt-1"
         />
         <span>
-          <strong>Simular sin rivales</strong> (tus puntos quedan sin determinar; tu precio y tu
-          beneficio siguen disponibles).
+          <strong>Probar sin rivales.</strong> Verás tu precio y tu beneficio, pero no tus
+          puntos.
         </span>
       </label>
       <fieldset disabled={h.noRivals} className="mt-3 grid gap-3 disabled:opacity-50">
         <legend className="sr-only">Precios rivales supuestos</legend>
         <label className="block text-sm">
-          <span className="font-medium">Rival A · precio sin {impuesto} en € (coma o punto)</span>
+          <span className="font-medium">Precio del rival A sin {impuesto} (€, coma o punto)</span>
           <input
             type="text"
             inputMode={PRECIO_INPUT_MODE}
@@ -198,7 +201,7 @@ export function HypothesesForm({ state }: Props) {
           </p>
         )}
         <label className="block text-sm">
-          <span className="font-medium">Rival B · precio sin {impuesto} en € (coma o punto)</span>
+          <span className="font-medium">Precio del rival B sin {impuesto} (€, coma o punto)</span>
           <input
             type="text"
             inputMode={PRECIO_INPUT_MODE}
@@ -217,15 +220,15 @@ export function HypothesesForm({ state }: Props) {
           </p>
         )}
         <label className="block text-sm">
-          <span className="font-medium">Estado del conjunto</span>
+          <span className="font-medium">¿Qué son estos precios?</span>
           <select
             data-testid="rival-state"
             value={h.rivalState}
             onChange={(e) => setField("rivalState", e.target.value as Hypotheses["rivalState"])}
             className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base"
           >
-            <option value="assumed">Supuesto (lo declaras tú)</option>
-            <option value="unspecified">Sin suponer</option>
+            <option value="assumed">Un supuesto mío</option>
+            <option value="unspecified">Aún no lo sé</option>
           </select>
         </label>
         <label className="flex items-start gap-2 text-sm">
@@ -236,19 +239,19 @@ export function HypothesesForm({ state }: Props) {
             onChange={(e) => setField("complete", e.target.checked)}
             className="mt-1"
           />
-          <span>Tomar estos como todos los rivales</span>
+          <span>Son todos los rivales que se presentan</span>
         </label>
         <details className="rounded-lg border border-border p-3">
           <summary className="flex min-h-[48px] cursor-pointer items-center text-sm font-semibold">
-            Opciones avanzadas
+            ¿Algún rival es de la misma empresa?
           </summary>
           <p className="mt-2 text-sm text-muted">
-            Si dos rivales son de la misma empresa, la ley los cuenta como uno. Marca con la
-            misma letra los que compartan empresa.
+            La ley cuenta como una sola oferta las de un mismo grupo de empresas. Escribe la
+            misma letra a los que compartan grupo.
           </p>
           <div className="mt-2 grid gap-3">
             <label className="block text-sm">
-              <span className="font-medium">Rival A · grupo</span>
+              <span className="font-medium">Grupo del rival A</span>
               <input
                 type="text"
                 data-testid="rival-a-group"
@@ -258,7 +261,7 @@ export function HypothesesForm({ state }: Props) {
               />
             </label>
             <label className="block text-sm">
-              <span className="font-medium">Rival B · grupo</span>
+              <span className="font-medium">Grupo del rival B</span>
               <input
                 type="text"
                 data-testid="rival-b-group"
@@ -298,7 +301,7 @@ export function HypothesesForm({ state }: Props) {
         {!result && <p>Calculando tu resultado…</p>}
         {result && (h.noRivals || !h.complete) && (
           <p>
-            <strong>Supones un conjunto incompleto.</strong> Tus puntos están sin determinar.
+            <strong>Te faltan rivales.</strong> Tus puntos están sin determinar.
             {result.score.unknown_variables.length > 0 &&
               ` Te falta: ${result.score.unknown_variables.map(variableEs).join(", ")}.`}{" "}
             Tu precio y tu beneficio siguen disponibles.
@@ -306,7 +309,7 @@ export function HypothesesForm({ state }: Props) {
         )}
         {result && !h.noRivals && h.complete && (
           <p>
-            <strong>Tomas estos como todos los rivales.</strong> Tus puntos usan todas las
+            <strong>Cuentas con todos los rivales.</strong> Tus puntos usan todas las
             ofertas, incluida la tuya
             {result.score.status !== "defined" ? ", pero siguen sin determinar." : "."}
           </p>
@@ -314,19 +317,16 @@ export function HypothesesForm({ state }: Props) {
         {result && !h.noRivals && (
           <p className="mt-1">
             {h.groupsConfirmed ? (
-              <>La oferta sospechosa usa mínimos por grupo.</>
+              <>Para la oferta sospechosa cuenta la más barata de cada grupo.</>
             ) : (
               <>
-                <strong>Grupos sin confirmar:</strong> no sabemos si tu oferta es
-                sospechosa. Tus puntos no dependen de los grupos.
+                <strong>Te falta confirmar los grupos.</strong> Sin eso no sabemos si tu oferta
+                parece sospechosa. Tus puntos no dependen de los grupos.
               </>
             )}
           </p>
         )}
       </div>
-      <p className="mt-3 text-xs text-muted">
-        No adivinamos los rivales: usamos tus precios.
-      </p>
     </Card>
   );
 }
@@ -336,24 +336,24 @@ export function GroupReferencesSection({ state }: Props) {
   const h = state.resultHypotheses ?? state.h;
   return (
     <Card aria-label="Referencias de oferta sospechosa por grupo">
-      <h2>Referencias por grupo</h2>
+      <h2>¿Qué ofertas cuentan para la oferta sospechosa?</h2>
       {!result && <p className="mt-2 text-sm">Calculando tu resultado…</p>}
       {result && (
         <div data-testid="group-references" className="mt-2 grid gap-3 text-sm">
           <div>
             <h3 className="text-sm font-semibold">Cómo las agrupas tú</h3>
             <ul className="tnum mt-1 space-y-1 text-xs">
-              <li>Tu oferta · grupo «{h.ownGroup.trim() || "sin letra"}»</li>
+              <li>Tu oferta: grupo «{h.ownGroup.trim() || "sin letra"}»</li>
               {h.noRivals ? (
                 <li>Vas sin rivales: no hay ofertas rivales.</li>
               ) : (
                 <>
                   <li>
-                    Rival A · {showRivalPrice(h.rivalAPrice)} · grupo «
+                    Rival A: {showRivalPrice(h.rivalAPrice)}, grupo «
                     {h.rivalAGroup.trim() || "sin letra"}»
                   </li>
                   <li>
-                    Rival B · {showRivalPrice(h.rivalBPrice)} · grupo «
+                    Rival B: {showRivalPrice(h.rivalBPrice)}, grupo «
                     {h.rivalBGroup.trim() || "sin letra"}»
                   </li>
                 </>

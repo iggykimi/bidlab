@@ -7,20 +7,20 @@ import { ApiError } from "../api/client";
 /** Protocol code -> Spanish message with an action. Unknown codes fall through. */
 export const ERROR_ES: Record<string, string> = {
   basis_not_approved:
-    "El presupuesto de salida aún no está revisado. Pide que lo revisen antes de simular.",
-  rule_not_approved: "La fórmula de puntos aún no está revisada. No puedes simular hasta su revisión.",
+    "El presupuesto de salida aún no está revisado. Revísalo en Revisar antes de probar precios.",
+  rule_not_approved: "La fórmula de puntos aún no está revisada. Revísala antes de probar precios.",
   stale_revision: "Los datos cambiaron mientras trabajabas. Recarga la licitación e inténtalo de nuevo.",
   revision_conflict: "Los datos cambiaron mientras trabajabas. Recarga la licitación e inténtalo de nuevo.",
   discount_out_of_scope: "La rebaja está fuera del rango simulable (0–40 %). Ajusta el valor.",
   curve_out_of_scope: "La curva pedida está fuera del rango simulable. Ajusta los valores.",
   scope_not_found: "No encontramos el ámbito de esta licitación. Recarga la página.",
-  company_not_found: "No encontramos la empresa de ejemplo. Vuelve a cargar el ejemplo desde la biblioteca.",
+  company_not_found: "No encontramos la empresa de ejemplo. Vuelve a cargar el ejemplo desde Tus licitaciones.",
   document_bytes_unavailable:
     "No puedes descargar el PDF original desde aquí. Usa la fuente oficial.",
   budget_exhausted: "Se agotó el presupuesto de análisis. No hemos enviado ningún documento.",
   job_not_found: "No encontramos ese análisis. Inténtalo de nuevo.",
-  unknown_claim_key: "Hay un dato sin localizar en esta licitación. Pide que lo revisen.",
-  requirements_tree_corrupt: "La lista de requisitos está dañada. Pide que la revisen.",
+  unknown_claim_key: "Hay un dato sin localizar en esta licitación. Revísalo en Revisar.",
+  requirements_tree_corrupt: "La lista de requisitos está dañada. Vuelve a cargar la licitación.",
   money_unparseable: "Tu importe no es válido (usa coma o punto, como 1234,56). Corrige el valor.",
   forbidden: "No tienes permiso para esta acción.",
   nothing_to_review: "Aún no hay nada que revisar. Pide el análisis o rellena el formulario.",
@@ -28,9 +28,9 @@ export const ERROR_ES: Record<string, string> = {
   rule_revision_conflict: "Otra revisión se te adelantó. Recarga la licitación e inténtalo de nuevo.",
   basis_budget_invalid: "El presupuesto debe ser mayor que cero. Corrige el valor.",
   rule_expression_invalid: "La fórmula no es válida. Elige otra e inténtalo de nuevo.",
-  rule_scope_mismatch: "Esa fórmula es de otra licitación. No mezclamos contextos: vuelve a la biblioteca y abre cada licitación por separado.",
+  rule_scope_mismatch: "Esa fórmula es de otra licitación. Vuelve a Tus licitaciones y abre cada licitación por separado.",
   company_scope_mismatch:
-    "Esa empresa es de otra licitación. No mezclamos contextos: crea tu empresa dentro de esta licitación.",
+    "Esa empresa es de otra licitación. Crea tu empresa dentro de esta licitación.",
   period_mismatch:
     "El coste cubre unos meses distintos de los del contrato. Ajusta el periodo de tu empresa o del presupuesto.",
   stress_cost_invalid:

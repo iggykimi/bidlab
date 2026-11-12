@@ -30,7 +30,7 @@ const CONSENT_KEY = "bidlab.ask.consent.v1";
 export const ASK_PANEL_ID = "pregunta";
 
 const ASK_ERROR_ES: Record<string, string> = {
-  provider_not_configured: "La conexión con Meta no está activada aquí. Escribe tu pregunta o mira las pestañas.",
+  provider_not_configured: "La conexión con Meta está apagada aquí. Las respuestas están en Requisitos y en Precio.",
   remote_processing_not_allowed: "Marca la casilla de permiso para enviar tu pregunta.",
   audio_too_long: "Tu mensaje dura más de un minuto. Graba una pregunta más corta.",
   upload_too_large: "Tu mensaje dura más de un minuto. Graba una pregunta más corta.",
@@ -279,13 +279,13 @@ export function AskPanel({ workspace }: { workspace: Workspace }) {
       id={ASK_PANEL_ID}
       aria-labelledby="ask-title"
       data-testid="ask-panel"
-      className="mt-8 scroll-mt-4 rounded-xl border-2 border-primary bg-white p-4 sm:p-6">
+      className="mt-6 scroll-mt-4 rounded-md border border-line bg-white p-5 sm:p-6">
       <h2 id="ask-title" className="mt-0" tabIndex={-1}>
         Pregúntale al pliego
       </h2>
       {capsQuery.isSuccess && !available ? (
         <p className="text-base" data-testid="ask-unavailable">
-          Esta función necesita la conexión con Meta, y no está activada aquí. Mira los requisitos y los precios en sus pestañas.
+          Para preguntar hace falta activar la conexión con Meta, y aquí está apagada. Las respuestas están en Requisitos y en Precio.
         </p>
       ) : (
         <p className="text-base text-muted">

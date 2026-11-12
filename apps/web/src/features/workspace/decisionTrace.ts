@@ -43,10 +43,10 @@ export interface TraceInput {
 
 export const TRACE_STATE_ES: Record<FlowState, string> = {
   "not-started": "Sin empezar",
-  pending: "Pendiente",
-  complete: "Listo",
+  pending: "Te falta",
+  complete: "Hecho",
   blocked: "Bloqueado",
-  manual: "Manual",
+  manual: "A mano",
 };
 
 function plural(n: number, uno: string, varios: string): string {
@@ -62,7 +62,7 @@ function sourceStep(documents: TenderDocument[]): TraceStep {
   if (doc === undefined) {
     return { ...base, state: "not-started", detail: "Sin documento todavía." };
   }
-  const desc = `${doc.display_name} · ${doc.pages_count} ${plural(doc.pages_count, "página", "páginas")}`;
+  const desc = `${doc.display_name}, ${doc.pages_count} ${plural(doc.pages_count, "página", "páginas")}.`;
   if (doc.parse_status === "failed") {
     return { ...base, state: "blocked", detail: `No pudimos leer ${doc.display_name}.` };
   }

@@ -162,9 +162,9 @@ export function AnalysisTracker({ workspace }: Props) {
   if (workspace.documents.length === 0) {
     return (
       <Card aria-label="Análisis automático">
-        <h2>¿Pides propuestas automáticas?</h2>
-        <p className="mt-2 text-sm">
-          Esta licitación no tiene documento. El formulario de abajo basta para revisar.
+        <h2>¿Quieres que la IA lea el pliego?</h2>
+        <p className="text-sm">
+          Aún no hay pliego en esta licitación. Rellena a mano el formulario de abajo.
         </p>
       </Card>
     );
@@ -184,7 +184,7 @@ export function AnalysisTracker({ workspace }: Props) {
 
   return (
     <Card aria-label="Análisis automático">
-      <h2>¿Pides propuestas automáticas?</h2>
+      <h2>¿Quieres que la IA lea el pliego?</h2>
       {trackWarning && (
         <Alert tone="warn" className="mt-2" data-testid="analysis-track-warning">
           No pudimos guardar el seguimiento en este navegador. Si recargas, pide el análisis de
@@ -195,7 +195,7 @@ export function AnalysisTracker({ workspace }: Props) {
       {!job && !rehydrating && (
         <div className="mt-2 grid gap-3 text-sm">
           <p>
-            Leemos tu PDF y proponemos cifras. Tú decides después en el formulario.
+            La IA lee tu PDF y propone cifras con su página. Después tú las apruebas o corriges.
           </p>
           {capsQuery.isPending && <p role="status">Comprobando el servicio…</p>}
           {liveAvailable ? (
@@ -235,8 +235,8 @@ export function AnalysisTracker({ workspace }: Props) {
         <div className="mt-2 grid gap-3 text-sm">
           <p data-testid="analysis-status" role="status">
             Estado: <strong>{jobStatusEs(job.status)}</strong>
-            {progress ? ` · ${progress}` : ""}
-            {paused && !terminal ? " · en pausa" : ""}
+            {progress ? `. ${progress}` : ""}
+            {paused && !terminal ? ". En pausa" : ""}
           </p>
           {runKind && <p data-testid="analysis-run-kind">{runKind}</p>}
           {job.total_pages > 0 && (

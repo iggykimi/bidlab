@@ -84,7 +84,7 @@ export function ClarificationPanel({ tenderId, leaf, citation, onClose }: Props)
             Pedir aclaración
           </h3>
           <p className="text-sm text-muted">
-            {leaf.label} · pliego, página {citation.page_number}
+            {leaf.label}. Pliego, página {citation.page_number}.
           </p>
         </div>
         <Button variant="subtle" onClick={onClose}>

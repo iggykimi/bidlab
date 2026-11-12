@@ -313,11 +313,11 @@ export function CostEditor({ companyId, tenderId, scopeId, scopeLabel }: Props) 
       )}
       {company && !open && (
         <p data-testid="cost-summary" className="mt-2 text-sm">
-          <strong>{company.name}</strong> · directos{" "}
-          {company.direct_cost_net ? formatEurosExact(company.direct_cost_net) : "sin determinar"} ·
-          indirectos{" "}
-          {company.overhead_net ? formatEurosExact(company.overhead_net) : "sin determinar"} ·
-          revisión {company.revision}.
+          <strong>{company.name}</strong>. Costes directos:{" "}
+          {company.direct_cost_net ? formatEurosExact(company.direct_cost_net) : "sin determinar"}.
+          Costes indirectos:{" "}
+          {company.overhead_net ? formatEurosExact(company.overhead_net) : "sin determinar"}.
+          Versión {company.revision}.
           {stale ? " Tus datos cambiaron en otro lugar: abre el editor para verlo." : ""}
         </p>
       )}
@@ -401,8 +401,8 @@ export function CostEditor({ companyId, tenderId, scopeId, scopeLabel }: Props) 
             <ul className="space-y-1 text-sm">
               {company.evidence.map((ev, i) => (
                 <li key={`${ev.field_key}-${i}`} title={ev.field_key}>
-                  <strong>{labelForEvidenceKey(ev.field_key)}</strong>: {ev.value} {ev.unit} ·{" "}
-                  {ev.reference} · {ev.reviewed ? "revisado" : "sin revisar"}
+                  <strong>{labelForEvidenceKey(ev.field_key)}</strong>: {ev.value} {ev.unit}, según{" "}
+                  {ev.reference} ({ev.reviewed ? "revisado" : "sin revisar"})
                 </li>
               ))}
             </ul>
@@ -412,8 +412,8 @@ export function CostEditor({ companyId, tenderId, scopeId, scopeLabel }: Props) 
               {draft.addedEvidence.map((ev, i) => (
                 <li key={`nuevo-${i}`} className="flex flex-wrap items-center gap-2">
                   <span title={ev.field_key}>
-                    <strong>{labelForEvidenceKey(ev.field_key)}</strong>: {ev.value} {ev.unit} ·{" "}
-                    {ev.reference} · nuevo
+                    <strong>{labelForEvidenceKey(ev.field_key)}</strong>: {ev.value} {ev.unit}, según{" "}
+                    {ev.reference} (nuevo)
                   </span>
                   <Button
                     variant="secondary"

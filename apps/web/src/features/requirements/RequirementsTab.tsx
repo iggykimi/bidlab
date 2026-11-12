@@ -13,7 +13,7 @@ import {
 import { loadSession } from "../../lib/session";
 import { slugForEvidenceKey } from "../../lib/evidenceFields";
 import { formatEUR } from "../../lib/format";
-import { Button } from "../../components/ui";
+import { Button, CiteButton } from "../../components/ui";
 import { TechnicalDetails } from "../../components/TechnicalDetails";
 import { EvidenceDrawer, type EvidenceTarget } from "../evidence/EvidenceDrawer";
 import { ClarificationPanel } from "./ClarificationPanel";
@@ -51,6 +51,11 @@ export function motivoEs(code: string): string {
   return MOTIVO_ES[code] ?? "sin determinar";
 }
 
+/** Reason fragments read as a sentence: capital first letter, final stop. */
+function frase(fragment: string): string {
+  return fragment === "" ? "" : `${fragment.charAt(0).toUpperCase()}${fragment.slice(1)}.`;
+}
+
 function unidadEs(unit: string): string {
   switch (unit) {
     case "months":
@@ -66,7 +71,7 @@ function unidadEs(unit: string): string {
 
 /** Protocol threshold -> display (uxgaps C2); euros use the canonical formatter. */
 function umbralEs(threshold: string | null | undefined, unit: string | null | undefined): string {
-  if (threshold == null || threshold === "") return "Tienes que comprobarlo a mano";
+  if (threshold == null || threshold === "") return "Sin cifra: compruébalo a mano";
   if (unit == null || unit === "EUR") return formatEUR(threshold);
   return `${threshold} ${unidadEs(unit)}`;
 }
@@ -177,10 +182,10 @@ export function RequirementsTab({ workspace }: Props) {
     return (
       <section aria-label="Requisitos" className="surface">
         <p role="status" className="text-sm">
-          Para comprobar los requisitos, primero abre el ejemplo.
+          Para comprobar los requisitos, carga antes el ejemplo desde Tus licitaciones.
         </p>
         <Button onClick={() => navigate("/")} className="mt-3">
-          Ir a la biblioteca
+          Ir a Tus licitaciones
         </Button>
       </section>
     );
@@ -218,11 +223,11 @@ export function RequirementsTab({ workspace }: Props) {
       ) : null}
       {eligibilityQuery.data && (
         <p className="mt-2 text-sm" data-testid="eligibility-summary">
-          Resultado general: <strong>{verdictEs(eligibilityQuery.data.verdict)}</strong>. Hemos
-          podido comprobar {assessed} de los {total} requisitos
+          Resultado: <strong>{verdictEs(eligibilityQuery.data.verdict)}</strong>. BidLab ha
+          comprobado {assessed} de {total} requisitos
           {eligibilityQuery.data.hypothetical_company
-            ? " (datos de ejemplo de una empresa ficticia)."
-            : "."}
+            ? " con los datos de una empresa ficticia de ejemplo."
+            : " con los datos de tu empresa."}
         </p>
       )}
 
@@ -241,16 +246,16 @@ export function RequirementsTab({ workspace }: Props) {
                 Lo que te piden
               </th>
               <th scope="col" className="border-b border-border p-2">
-                Dónde lo pone el pliego de condiciones (PCAP)
+                Página del pliego de condiciones (PCAP)
               </th>
               <th scope="col" className="border-b border-border p-2">
-                Cuánto te piden
+                Mínimo exigido
               </th>
               <th scope="col" className="border-b border-border p-2">
-                Tu empresa
+                ¿Cumples?
               </th>
               <th scope="col" className="border-b border-border p-2">
-                Tu acción
+                Qué puedes hacer
               </th>
             </tr>
           </thead>
@@ -291,15 +296,12 @@ export function RequirementsTab({ workspace }: Props) {
                     ) : (
                       <span className="flex flex-wrap gap-2">
                         {citations.map((c) => (
-                          <Button
+                          <CiteButton
                             key={c.id}
-                            variant="chip"
-                            className="min-h-[48px]"
+                            page={c.page_number}
+                            name={leaf.label}
                             onClick={() => setEvidence({ citation: c })}
-                            aria-label={`Ver página ${c.page_number} en el pliego: ${leaf.label}`}
-                          >
-                            Ver página {c.page_number}
-                          </Button>
+                          />
                         ))}
                       </span>
                     )}
@@ -313,7 +315,7 @@ export function RequirementsTab({ workspace }: Props) {
                         <strong>{verdictEs(item.verdict)}</strong>
                         {item.reason_codes.length > 0 && (
                           <span className="block text-sm text-muted">
-                            {item.reason_codes.map(motivoEs).join("; ")}
+                            {frase(item.reason_codes.map(motivoEs).join("; "))}
                           </span>
                         )}
                       </>
@@ -332,7 +334,7 @@ export function RequirementsTab({ workspace }: Props) {
                         to={`?tab=precio&campo=${slugForEvidenceKey(leaf.company_field)}#tu-coste`}
                         className="text-primary underline"
                       >
-                        Aportar dato <span className="sr-only">para {leaf.label}</span>
+                        Añade tu dato <span className="sr-only">para {leaf.label}</span>
                       </Link>
                     ) : item.verdict === "not_met" ? (
                       groupOperator === "OR" ? (
@@ -341,7 +343,7 @@ export function RequirementsTab({ workspace }: Props) {
                         "No cumples este requisito con tus datos actuales."
                       )
                     ) : (
-                      "Aún no podemos comprobar este requisito."
+                      "Compruébalo tú en el pliego."
                     )}
                     {/* An open requirement with a cited page can become a formal
                         question to the contracting body (ClarificationPanel). */}
@@ -364,24 +366,24 @@ export function RequirementsTab({ workspace }: Props) {
         </table>
       </div>
       <p className="mt-3 text-sm text-muted">
-        Este resultado solo cuenta los requisitos ya comprobados. Cuando basta con cumplir una de
-        varias opciones, con una es suficiente.
+        El resultado solo cuenta los requisitos ya comprobados. Si un apartado da varias
+        opciones, te basta con cumplir una.
       </p>
       {companyQuery.data && (
         <p className="mt-2 text-sm text-muted">
           {companyQuery.data.synthetic ? (
             <>
-              Usas la empresa de ejemplo. Aporta tus datos en{" "}
+              Usas la empresa de ejemplo. Cambia sus datos en{" "}
               <Link to={COST_LINK} className="text-primary underline">
-                Precio → Tu coste
+                tu coste, dentro de Precio
               </Link>
               .
             </>
           ) : (
             <>
-              Usas tus propios datos de empresa. Puedes actualizarlos en{" "}
+              Usas los datos de tu empresa. Puedes cambiarlos en{" "}
               <Link to={COST_LINK} className="text-primary underline">
-                Precio → Tu coste
+                tu coste, dentro de Precio
               </Link>
               .
             </>

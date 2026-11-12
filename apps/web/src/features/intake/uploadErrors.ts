@@ -16,7 +16,7 @@ const UPLOAD_ES: Record<string, string> = {
   pdf_no_pages: "Ese PDF no tiene páginas legibles. Prueba con otra copia.",
   pdf_page_unreadable: "No pudimos leer una página del PDF. Prueba con otra copia.",
   document_duplicate: "Ya recibimos este documento. Puedes continuar sin subirlo de nuevo.",
-  tender_not_found: "No encontramos tu licitación. Vuelve a la biblioteca e inténtalo de nuevo.",
+  tender_not_found: "No encontramos tu licitación. Vuelve a Tus licitaciones e inténtalo de nuevo.",
 };
 
 const FALLBACK_ES = "No pudimos subir tu documento. Tu licitación sigue intacta.";

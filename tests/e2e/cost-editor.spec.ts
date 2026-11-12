@@ -59,7 +59,7 @@ test("requirements action link opens the cost card on pricing", async ({ page })
   const guard = await installOfflineGuard(page);
   await loadDemo(page);
   await openTab(page, "Requisitos");
-  await page.getByRole("link", { name: /Aportar dato/ }).first().click();
+  await page.getByRole("link", { name: /Añade tu dato/ }).first().click();
   await expect(page.getByRole("tab", { name: "Precio" })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#tu-coste")).toBeVisible();
   await expect(page.getByTestId("cost-direct")).toBeVisible();
@@ -72,7 +72,7 @@ test("aportar dato preselects the needed evidence field", async ({ page }) => {
   const guard = await installOfflineGuard(page);
   await loadDemo(page);
   await openTab(page, "Requisitos");
-  const link = page.getByRole("link", { name: /Aportar dato/ }).first();
+  const link = page.getByRole("link", { name: /Añade tu dato/ }).first();
   const href = await link.getAttribute("href");
   expect(href).toContain("tab=precio");
   const slug = new URL(href ?? "", "http://x/").searchParams.get("campo");

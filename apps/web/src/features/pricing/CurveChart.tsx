@@ -269,7 +269,7 @@ export function CurveChart({
     (ownProfit !== null
       ? `${formatSignedEurosExact(ownProfit)} a tu rebaja del ${formatPercent(discountRate)}`
       : `Tu beneficio está sin determinar a tu rebaja del ${formatPercent(discountRate)}`) +
-    (ownCost !== null ? ` · equilibrio en ${formatEurosHeadline(ownCost)}` : "") +
+    (ownCost !== null ? `. Ganas dinero mientras tu coste quede por debajo de ${formatEurosHeadline(ownCost)}` : "") +
     ".";
   const flaggedClause =
     flaggedCount > 0

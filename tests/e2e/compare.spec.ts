@@ -44,9 +44,9 @@ test("CMP-01 two saved scenarios compare with backend deltas", async ({ page }) 
   await expect(hero).toContainText("CMP base 5");
   await expect(hero).toContainText("CMP base 15");
   await expect(hero).toContainText("de 49");
-  await expect(hero.getByRole("link", { name: "Explorar comparación" })).toHaveAttribute("href", /tab=informe/);
-  await expect(hero.getByRole("link", { name: "Ver regla de precio" })).toHaveAttribute("href", /tab=revisar/);
-  await expect(hero.getByRole("link", { name: "Abrir evidencia" })).toHaveAttribute("href", /tab=evidencia/);
+  await expect(hero.getByRole("link", { name: "Compara en el informe" })).toHaveAttribute("href", /tab=informe/);
+  await expect(hero.getByRole("link", { name: "Revisa tu fórmula" })).toHaveAttribute("href", /tab=revisar/);
+  await expect(hero.getByRole("link", { name: "Ver las citas" })).toHaveAttribute("href", /tab=evidencia/);
   // BL-V3 P1-01: duelo editorial lado a lado con dos pruebas.
   // (Las pestañas desmontan: se vuelve a marcar y comparar.)
   await page.getByRole("tab", { name: "Informe" }).click();

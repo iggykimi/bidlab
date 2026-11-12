@@ -29,11 +29,11 @@ export function CoverageCard({ workspace }: { workspace: Workspace }) {
   const job = model.trackedJob;
 
   return (
-    <Card aria-label="Envío al modelo" data-testid="coverage-job">
-      <h2>Envío al modelo</h2>
-      {!own && <p className="mt-1 text-sm">Esta es una demostración curada.</p>}
+    <Card aria-label="Páginas leídas" data-testid="coverage-job">
+      <h2>¿Qué páginas se han leído?</h2>
+      {!own && <p className="text-sm">Es un ejemplo preparado a mano.</p>}
       {model.documents.length === 0 && (
-        <p className="mt-2 text-sm">Sin documento todavía. Los valores son manuales.</p>
+        <p className="text-sm">Aún no hay pliego. Los datos que apruebes abajo los escribes tú.</p>
       )}
       {model.documents.map(({ document, citedPages }) => (
         <div key={document.id} className="mt-2 text-sm">
@@ -68,26 +68,22 @@ export function CoverageCard({ workspace }: { workspace: Workspace }) {
       {model.delivered !== null && job !== null && (
         <p className="mt-2 text-sm">
           {job.status === "queued" || job.status === "running"
-            ? `Enviadas al modelo: ${model.delivered.sent} de ${model.delivered.total} (en curso).`
+            ? `Páginas enviadas a la IA: ${model.delivered.sent} de ${model.delivered.total} (en curso).`
             : job.status === "failed" || job.status === "cancelled"
-              ? "El análisis falló; lo enviado no produjo propuestas."
+              ? "El análisis no terminó y no dejó propuestas. Vuelve a pedirlo arriba."
               : job.mode === "live"
-                ? `Enviadas al modelo: ${model.delivered.sent} de ${model.delivered.total}.`
-                : `Prueba simulada: ${model.delivered.sent} de ${model.delivered.total} preparadas.`}
+                ? `Páginas enviadas a la IA: ${model.delivered.sent} de ${model.delivered.total}.`
+                : `Prueba simulada: ${model.delivered.sent} de ${model.delivered.total} páginas preparadas.`}
         </p>
       )}
       {job?.mode === "live" && (
-        <p className="mt-1 text-sm">La pasada automática examina hasta 6 páginas.</p>
+        <p className="mt-1 text-sm">La IA lee como máximo 6 páginas por análisis.</p>
       )}
       {model.documents.length > 0 && (
-        <>
-          <p className="mt-2 text-sm">
-            Este análisis ha priorizado algunas páginas. No sustituye una revisión integral.
-          </p>
-          <p className="mt-1 text-sm">
-            Cómo completar la revisión: abre el PDF original y coteja cada requisito a mano.
-          </p>
-        </>
+        <p className="mt-2 text-sm">
+          Estas citas no cubren el pliego entero. Antes de presentarte, lee el PDF original y
+          comprueba cada requisito.
+        </p>
       )}
     </Card>
   );

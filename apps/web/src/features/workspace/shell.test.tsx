@@ -142,7 +142,7 @@ describe("shell: Lo esencial", () => {
   const html = renderSummary(makeWorkspace());
 
   it("leads with a dynamic deadline through the canonical formatters", () => {
-    expect(html).toContain("Lo esencial");
+    expect(html).toContain("¿Qué pide esta licitación?");
     expect(html).toContain(`Hasta el ${formatFechaNormal(DEADLINE_AT)}`);
     expect(html).toContain(diasRestantes(DEADLINE_AT));
   });
@@ -161,7 +161,7 @@ describe("shell: Lo esencial", () => {
     for (const [label, tab] of [
       ["Revisa los requisitos", "tab=requisitos"],
       ["Prueba precios", "tab=precio"],
-      ["Guarda tu decisión", "tab=informe"],
+      ["Crea el informe", "tab=informe"],
     ] as const) {
       expect(html).toContain(label);
       expect(html).toContain(tab);
@@ -181,8 +181,8 @@ describe("shell: facts and pricing", () => {
   it("rewrites status, service type and deadline labels", () => {
     expect(html).toContain("Publicada");
     expect(html).toContain("Tipo de servicio (código CPV)");
-    expect(html).toContain("79411000 · Servicios generales de consultoría en gestión");
-    expect(html).toContain("71356200 · Servicios de asistencia técnica");
+    expect(html).toContain("79411000 (Servicios generales de consultoría en gestión)");
+    expect(html).toContain("71356200 (Servicios de asistencia técnica)");
     // UX-16: el plazo vive solo en Lo esencial, no duplicado en Hechos.
     expect(html).not.toContain("Plazo para presentar ofertas");
     expect(html).toContain(formatFechaNormal(DEADLINE_AT));
@@ -369,9 +369,9 @@ describe("shell: word budget (≤20 per sentence)", () => {
 
   it("keeps each guided step within twenty words", () => {
     for (const [link, rest] of [
-      ["Revisa los requisitos", "Comprueba qué puedes acreditar."],
-      ["Prueba precios", "Compara puntos y beneficio."],
-      ["Guarda tu decisión", "Conserva tu prueba y sus fuentes."],
+      ["Revisa los requisitos", "Comprueba si puedes presentarte."],
+      ["Prueba precios", "Busca la rebaja que más te conviene."],
+      ["Crea el informe", "Guarda tu decisión con sus citas."],
     ] as const) {
       expect(html).toContain(link);
       expect(html).toContain(rest);

@@ -84,7 +84,7 @@ test("P0-1 crossed session blocks pricing without evaluating", async ({ page }) 
   });
   await page.goto(`/tenders/${tenderId}?tab=precio`);
   await expect(page.getByText("Tu sesión apunta a otra licitación.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Volver a la biblioteca" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Volver a Tus licitaciones" })).toBeVisible();
   await expect(page.getByTestId("price-net")).toHaveCount(0);
   await page.waitForTimeout(800);
   expect(evaluateCalls, "no crossed evaluation fired").toBe(0);
@@ -98,7 +98,7 @@ test("P0-2 cost period mismatch shows a plain error, not figures", async ({ page
   await createTenderToStep2(page, `Periodo ${tag}`, `PER/${tag}`, "80000", "24");
   await page.getByTestId("intake-skip").click();
   await createCompany(page, "Empresa doce", "50000", "12");
-  await expect(page.getByRole("heading", { name: "¿Pides propuestas automáticas?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Quieres que la IA lea el pliego?" })).toBeVisible();
 
   await fillReview(page);
   await page.getByTestId("review-submit").click();
@@ -118,7 +118,7 @@ test("P0-3 custom scoring reference is confirmed and used", async ({ page }) => 
   await createTenderToStep2(page, `Referencia ${tag}`, `REF/${tag}`, "100000", "12");
   await page.getByTestId("intake-skip").click();
   await createCompany(page, "Empresa ref", "60000", "12");
-  await expect(page.getByRole("heading", { name: "¿Pides propuestas automáticas?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Quieres que la IA lea el pliego?" })).toBeVisible();
 
   await page.getByTestId("review-reference-custom").check();
   await page.getByTestId("review-reference-net").fill("110000");

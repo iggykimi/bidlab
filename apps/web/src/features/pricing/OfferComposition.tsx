@@ -39,7 +39,7 @@ export function OfferComposition({ result, stale }: { result: EvaluationResult; 
       <p className="text-sm text-muted">
         {loss
           ? "Tu oferta no cubre el coste. La parte roja queda fuera de tu precio."
-          : "La línea marca tu precio. La parte verde es el beneficio que calcula el motor."}
+          : "La línea marca tu precio. La parte verde es tu beneficio."}
       </p>
     </figure>
   );

@@ -107,7 +107,7 @@ test("R05 own tender travels from intake to exported report", async ({ page }) =
 
   // Lands on Revisar with own data; the demo is never requested.
   await expect(page.getByTestId("tender-title")).toContainText(title);
-  await expect(page.getByRole("heading", { name: "¿Pides propuestas automáticas?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Quieres que la IA lea el pliego?" })).toBeVisible();
   await expect(page.getByTestId("demo-badge")).toContainText("Tus datos");
   await expect(page.getByText("Carga el ejemplo")).toHaveCount(0);
 
@@ -178,13 +178,13 @@ test("R05 own tender travels from intake to exported report", async ({ page }) =
   const hero = page.getByTestId("decision-spotlight");
   await expect(hero).toContainText("Guarda dos pruebas para compararlas aquí.");
   await expect(hero).not.toContainText("Ejemplo preparado");
-  await expect(hero.getByRole("link", { name: "Probar precios" })).toHaveAttribute("href", /tab=precio/);
+  await expect(hero.getByRole("link", { name: "Prueba precios" })).toHaveAttribute("href", /tab=precio/);
   // V2 BL-V2-07: cobertura del documento propio subido.
   await openTab(page, "Revisar");
   const coverage = page.getByTestId("coverage-job");
   await expect(coverage).toContainText("pliego.pdf");
   await expect(coverage).toContainText("2 páginas");
-  await expect(coverage).toContainText("No sustituye una revisión integral.");
+  await expect(coverage).toContainText("Estas citas no cubren el pliego entero.");
   expect(guard.blocked()).toBe(0);
 });
 
@@ -203,13 +203,13 @@ test("R05 pricing without a company links to Revisar", async ({ page }) => {
   await expect(page.locator('section[aria-label="Precio bloqueado"]')).toBeVisible();
   await expect(page.getByText("Carga el ejemplo")).toHaveCount(0);
   await page.getByRole("link", { name: "Crea tu empresa en Revisar" }).click();
-  await expect(page.getByRole("heading", { name: "¿Pides propuestas automáticas?" })).toBeVisible();
-  await expect(page.getByText("Esta licitación no tiene documento.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Quieres que la IA lea el pliego?" })).toBeVisible();
+  await expect(page.getByText("Aún no hay pliego en esta licitación.")).toBeVisible();
   // BL-V3 P0-04: propia incompleta sin aprobar: pendiente honesto con paso real.
   await openTab(page, "Resumen");
   const hero = page.getByTestId("decision-spotlight");
-  await expect(hero).toContainText("Completa requisitos y costes para comparar.");
-  await expect(hero.getByRole("link", { name: "Revisar fórmula" })).toHaveAttribute("href", /tab=revisar/);
+  await expect(hero).toContainText("Aprueba tu fórmula para comparar precios.");
+  await expect(hero.getByRole("link", { name: "Revisa tu fórmula" })).toHaveAttribute("href", /tab=revisar/);
   expect(guard.blocked()).toBe(0);
 });
 
@@ -233,7 +233,7 @@ test("R05 review conflict keeps input and succeeds on resend", async ({ page }) 
   await openTab(page, "Precio");
   await expect(page.locator('section[aria-label="Precio bloqueado"]')).toBeVisible();
   await page.getByRole("link", { name: "Revisa tu fórmula" }).click();
-  await expect(page.getByRole("heading", { name: "¿Pides propuestas automáticas?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Quieres que la IA lea el pliego?" })).toBeVisible();
 
   await expect(page.getByTestId("review-budget")).toHaveValue(/70000/);
   await fillReviewForm(page, "40", "Mi motivo se conserva.");
@@ -280,7 +280,7 @@ test("R05 reload keeps the analysis run without a second call", async ({ page })
   await page.getByTestId("company-create-direct").fill("50000");
   await page.getByTestId("company-create-overhead").fill("5000");
   await page.getByTestId("company-create-submit").click();
-  await expect(page.getByRole("heading", { name: "¿Pides propuestas automáticas?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "¿Quieres que la IA lea el pliego?" })).toBeVisible();
 
   let posts = 0;
   await page.route("**/api/v1/tenders/*/analysis", async (route) => {

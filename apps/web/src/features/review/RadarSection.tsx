@@ -18,7 +18,7 @@ function Evidence({ evidence, testid }: { evidence: ConsistencyEvidence; testid:
   return (
     <div data-testid={testid} className="rounded-lg bg-surface p-2 text-sm">
       <p className="text-xs text-muted">
-        {`Documento ${evidence.document_id} · Página ${evidence.physical_page}`}
+        {`Documento ${evidence.document_id}. Página ${evidence.physical_page}`}
       </p>
       {evidence.value !== null && <p className="mt-1 text-base font-semibold">{evidence.value}</p>}
       {evidence.verbatim_excerpt !== null ? (
@@ -48,15 +48,14 @@ function FindingCard({ finding, testid }: { finding: ConsistencyFinding; testid:
 export function RadarSection({ report }: Props) {
   return (
     <Card aria-label="Radar de incoherencias">
-      <h2>Radar de incoherencias</h2>
-      <p className="mt-1 text-sm text-muted">
-        Si dos fuentes compatibles dicen valores distintos, lo verás aquí con ambas citas. La
-        herramienta pregunta; tú decides.
+      <h2>¿Se contradicen tus documentos?</h2>
+      <p className="text-sm text-muted">
+        Si dos documentos dan cifras distintas para lo mismo, lo verás aquí con las dos citas.
+        Tú decides cuál vale.
       </p>
       {report.items.length === 0 ? (
         <p data-testid="radar-empty" className="mt-3 rounded-lg bg-surface p-3 text-sm">
-          Sin pares comparables en tu revisión por ahora: ninguna pareja de observaciones comparte
-          dimensión y versión.
+          Ninguna contradicción por ahora. Aún no hay dos datos que hablen de lo mismo.
         </p>
       ) : (
         <ul className="mt-3 grid gap-3">
@@ -66,14 +65,12 @@ export function RadarSection({ report }: Props) {
         </ul>
       )}
       <div className="mt-4 border-t border-line pt-3">
-        <p data-testid="radar-synthetic-badge" className="text-xs font-semibold uppercase text-muted">
-          Ejemplo sintético
-        </p>
+        <h3 data-testid="radar-synthetic-badge">Ejemplo inventado: así se ve un aviso</h3>
         <ul className="mt-2 grid gap-3">
           <FindingCard finding={report.synthetic_example} testid="radar-synthetic" />
         </ul>
-        <p className="mt-2 text-xs text-muted">
-          Datos inventados para mostrarte cómo se ve un aviso; no salen de tus documentos.
+        <p className="mt-2 text-sm text-muted">
+          Estos datos no salen de tus documentos.
         </p>
       </div>
     </Card>

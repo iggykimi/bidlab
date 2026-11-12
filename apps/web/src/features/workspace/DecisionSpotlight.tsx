@@ -61,22 +61,22 @@ export function DecisionSpotlight({ workspace }: { workspace: Workspace }) {
         <>
           <h2>
             {own && rule === null
-              ? "Completa requisitos y costes para comparar."
+              ? "Aprueba tu fórmula para comparar precios."
               : "Guarda dos pruebas para compararlas aquí."}
           </h2>
-          <p className="mt-1 text-sm text-muted">
+          <p className="text-sm text-muted">
             {own && rule === null ? (
               <>
-                Revisa tu fórmula y guarda dos pruebas.{" "}
-                <Link to="?tab=revisar" className="font-semibold text-primary underline">
-                  Revisar fórmula
+                Después guarda dos pruebas de precio.{" "}
+                <Link to="?tab=revisar" className="font-bold text-primary underline">
+                  Revisa tu fórmula
                 </Link>
               </>
             ) : (
               <>
-                Prueba precios y guarda dos pruebas.{" "}
-                <Link to="?tab=precio" className="font-semibold text-primary underline">
-                  Probar precios
+                BidLab te dirá cuál te conviene más.{" "}
+                <Link to="?tab=precio" className="font-bold text-primary underline">
+                  Prueba precios
                 </Link>
               </>
             )}
@@ -115,27 +115,26 @@ export function DecisionSpotlight({ workspace }: { workspace: Workspace }) {
                 <div key={entry.scenario_id}>
                   <dt>«{entry.name}»</dt>
                   <dd className="tnum">
-                    {formatEurosExact(entry.price_net)} ·{" "}
+                    Precio {formatEurosExact(entry.price_net)}. Beneficio{" "}
                     {entry.profit_net !== null
                       ? formatSignedEurosExact(entry.profit_net)
-                      : "Sin determinar"}{" "}
-                    ·{" "}
+                      : "sin determinar"}
+                    . Puntos{" "}
                     {entry.score_status === "defined" && entry.score_value !== null
                       ? `${formatPoints1(entry.score_value)} de ${maxHint}`
-                      : "Sin determinar"}
+                      : "sin determinar"}
+                    .
                   </dd>
                 </div>
               ))}
             </dl>
             <p className="mt-2 text-sm text-muted">
-              Bajo hipótesis declaradas de «{pair[0].name}» y «{pair[1].name}».
+              Con los supuestos que declaraste en «{pair[0].name}» y «{pair[1].name}».
             </p>
             <p className="spotlight-ctas">
-              <Link to="?tab=informe">Explorar comparación</Link>
-              {" · "}
-              <Link to="?tab=revisar">Ver regla de precio</Link>
-              {" · "}
-              <Link to="?tab=evidencia">Abrir evidencia</Link>
+              <Link to="?tab=informe">Compara en el informe</Link>
+              <Link to="?tab=revisar">Revisa tu fórmula</Link>
+              <Link to="?tab=evidencia">Ver las citas</Link>
             </p>
           </>
         )}

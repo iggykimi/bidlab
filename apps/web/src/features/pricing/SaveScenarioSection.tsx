@@ -40,7 +40,7 @@ export function AssumptionsSection({ state }: StateOnly) {
   const internalWarnings = warnings.filter((w) => warningEs(w) === null);
   return (
     <Card aria-label="Supuestos">
-      <h2>Supuestos declarados</h2>
+      <h2>¿Qué das por hecho?</h2>
       {!result && <p className="mt-2 text-sm">Calculando tu resultado…</p>}
       {result && (
         <ul data-testid="assumptions" className="mt-2 list-disc space-y-1 pl-5 text-sm">
@@ -58,7 +58,7 @@ export function AssumptionsSection({ state }: StateOnly) {
       )}
       {internalWarnings.length > 0 && (
         <TechnicalDetails
-          title="Avisos internos"
+          title="Avisos del cálculo"
           items={internalWarnings.map((w, i) => ({ label: `Aviso ${i + 1}`, value: w }))}
           className="mt-2"
         />

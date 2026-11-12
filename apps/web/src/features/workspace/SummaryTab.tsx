@@ -62,7 +62,7 @@ function descripcionCPV(code: string): string | null {
 
 function lineaCPV(codes: string[]): string {
   if (codes.length === 0) return "Sin determinar";
-  return codes.map((c) => (descripcionCPV(c) ? `${c} · ${descripcionCPV(c)}` : c)).join(", ");
+  return codes.map((c) => (descripcionCPV(c) ? `${c} (${descripcionCPV(c)})` : c)).join(", ");
 }
 
 /** Plain sentence for the points formula; the raw identifier goes to Detalles técnicos. */
@@ -150,11 +150,11 @@ export function SummaryTab({ workspace }: Props) {
     <div className="grid gap-4">
       {own && checklist && (
         <Card aria-label="Tu recorrido" data-testid="recorrido-propio">
-          <h2>¿Qué te falta?</h2>
+          <h2>¿Qué te falta para decidir?</h2>
           <ol className="mt-2 list-decimal space-y-2 pl-6 text-sm">
             <li>
               {checklist.company ? (
-                "Tu empresa está creada."
+                "Ya has creado tu empresa."
               ) : (
                 <>
                   <Link
@@ -169,7 +169,7 @@ export function SummaryTab({ workspace }: Props) {
             </li>
             <li>
               {checklist.review ? (
-                "Tu fórmula está aprobada."
+                "Ya has aprobado tu fórmula."
               ) : (
                 <>
                   <Link
@@ -201,10 +201,10 @@ export function SummaryTab({ workspace }: Props) {
         </Card>
       )}
       <Card aria-label="Lo esencial" data-testid="lo-esencial" className="summary-essential">
-        <h2>Lo esencial</h2>
+        <h2>¿Qué pide esta licitación?</h2>
         <dl className="mt-3 grid gap-2 text-sm">
           <div className="grid gap-x-6 gap-y-0.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
-            <dt className="text-muted">Plazo</dt>
+            <dt className="text-muted">Plazo para presentarte</dt>
             <dd className="font-semibold">{textoPlazo(tender.deadline_at)}</dd>
           </div>
           <div className="grid gap-x-6 gap-y-0.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
@@ -218,7 +218,7 @@ export function SummaryTab({ workspace }: Props) {
             <dd className="font-semibold">{textoDuracion(periodMonths)}</dd>
           </div>
           <div className="grid gap-x-6 gap-y-0.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
-            <dt className="text-muted">Qué puntúa</dt>
+            <dt className="text-muted">Qué da puntos</dt>
             <dd className="font-semibold">
               {rule ? (
                 <>
@@ -231,7 +231,7 @@ export function SummaryTab({ workspace }: Props) {
             </dd>
           </div>
         </dl>
-        <h3 className="mt-4 font-semibold">Sigue estos tres pasos</h3>
+        <h3 className="mt-5">¿Qué haces ahora?</h3>
         <JourneySteps />
       </Card>
 
@@ -241,7 +241,7 @@ export function SummaryTab({ workspace }: Props) {
       <DecisionTraceBar workspace={workspace} />
       <div className="grid gap-4 lg:grid-cols-2">
         <Card aria-label="Hechos de la licitación">
-          <h2>Hechos</h2>
+          <h2>Datos del anuncio</h2>
           <dl className="mt-3 grid gap-2 text-sm">
             <div className="grid gap-x-6 gap-y-0.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
               <dt className="text-muted">Valor estimado del contrato</dt>
@@ -284,31 +284,31 @@ export function SummaryTab({ workspace }: Props) {
 
         <div className="grid content-start gap-4">
           <Card aria-label="Tu trabajo">
-            <h2>Tu trabajo</h2>
+            <h2>¿Dónde lo dejaste?</h2>
             <ul className="mt-2 space-y-1 text-sm">
-              <li>Borrador de precio: rebaja del {rebate}.</li>
+              <li>Tu rebaja en Precio: {rebate}.</li>
               <li>
                 {drafts.pricing.savedCopy
-                  ? `Copia guardada «${drafts.pricing.savedCopy.name}».`
-                  : "Aún no guardas ninguna prueba."}
+                  ? `Última prueba guardada: «${drafts.pricing.savedCopy.name}».`
+                  : "Aún no has guardado ninguna prueba."}
               </li>
               <li>
-                Decisión:{" "}
+                Tu decisión:{" "}
                 {drafts.report.decision === null
-                  ? "aún sin decidir."
+                  ? "aún no la has tomado."
                   : `${decisionEs(drafts.report.decision as Decision).toLowerCase()}.`}
                 {drafts.report.note
                   ? " Tienes una nota que aún no está en ningún informe."
-                  : " Sin notas todavía."}
+                  : ""}
               </li>
               {/* Conteos persistidos: ver barra de rastro superior. */}
             </ul>
-            <p className="mt-3 space-x-4 text-sm">
-              <Link to="?tab=precio" className="font-semibold text-primary underline hover:text-primary-ink">
-                Retomar en Precio
+            <p className="mt-2 flex flex-wrap gap-x-6 text-sm">
+              <Link to="?tab=precio" className="inline-flex min-h-[48px] items-center font-bold text-primary underline hover:text-primary-ink">
+                Prueba precios
               </Link>
-              <Link to="?tab=informe" className="font-semibold text-primary underline hover:text-primary-ink">
-                Abrir el informe
+              <Link to="?tab=informe" className="inline-flex min-h-[48px] items-center font-bold text-primary underline hover:text-primary-ink">
+                Crea el informe
               </Link>
             </p>
           </Card>

@@ -19,7 +19,9 @@ test("E01 demo load shows Tías with example badge and stays offline", async ({ 
     "Los precios de los rivales y tu coste son inventados"
   );
   await expect(page.locator("main")).toContainText("118.336");
-  await expect(page.getByRole("link", { name: /Volver a mis licitaciones/ })).toBeVisible();
+  await expect(
+    page.getByRole("navigation", { name: "Estás aquí" }).getByRole("link", { name: "Tus licitaciones" })
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: /Ver publicación/ })).toBeVisible();
   expect(guard.blocked()).toBe(0);
 });
@@ -48,11 +50,11 @@ test("coverage card shows curated pages without fake claims", async ({ page }) =
   await page.getByRole("tab", { name: "Citas" }).click();
   const card = page.getByTestId("coverage-card");
   await expect(card).toBeVisible();
-  await expect(card).toContainText("Esta es una demostración curada.");
+  await expect(card).toContainText("Es un ejemplo preparado a mano.");
   await expect(card).toContainText("9 citas en total");
   await expect(card).toContainText("6 páginas de 41");
   await expect(card).toContainText("Páginas:");
-  await expect(card).toContainText("No sustituye una revisión integral.");
+  await expect(card).toContainText("Estas citas no cubren el pliego entero.");
   await expect(card).not.toContainText("100");
   expect(guard.blocked()).toBe(0);
 });
@@ -64,7 +66,7 @@ test("E02 technical requirement is unknown with page 6 of 41 evidence", async ({
   await page.getByRole("tab", { name: "Requisitos" }).click();
   const row = page.getByTestId("requirement-tech-services");
   await expect(row).toContainText("Por verificar");
-  await row.getByRole("button", { name: /Ver página 6 en el pliego/ }).click();
+  await row.getByRole("button", { name: /Página 6: ver cita/ }).click();
   await expect(page.getByTestId("evidence-drawer")).toBeVisible();
   await expect(page.getByTestId("evidence-page")).toContainText("Página 6 de 41");
   await expect(page.getByTestId("evidence-quote")).toContainText("207.088");
@@ -123,7 +125,7 @@ test("E09 demo shows the assistant as unavailable without analysis calls", async
     if (req.url().includes("/analysis")) analysisCalls += 1;
   });
   await loadDemo(page);
-  await expect(page.getByTestId("ask-unavailable")).toContainText("no está activada aquí");
+  await expect(page.getByTestId("ask-unavailable")).toContainText("aquí está apagada");
   await expect(page.getByTestId("live-attempt")).toHaveCount(0);
   expect(analysisCalls).toBe(0);
   expect(guard.blocked()).toBe(0);
@@ -141,7 +143,7 @@ test("Library API-down explains and recovers through Reintentar", async ({ page 
   );
   await page.goto("/");
   await expect(page.getByRole("alert")).toContainText(
-    "No pudimos cargar la biblioteca. Comprueba que el programa está en marcha y pulsa Reintentar."
+    "No pudimos cargar tus licitaciones. Comprueba que el programa está en marcha y pulsa Reintentar."
   );
   // El 500 registra un "Failed to load resource" esperado: se drena aquí para
   // no disparar C10; el afterEach sigue vigilando todo lo posterior.
@@ -154,7 +156,7 @@ test("Library API-down explains and recovers through Reintentar", async ({ page 
   // así que la recuperación se afirma sobre la ficha entera o el vacío.
   const recovered = page
     .getByRole("button", { name: /Tías/ })
-    .or(page.getByText("Sin resultados"));
+    .or(page.getByText("Aún no tienes licitaciones guardadas."));
   await expect(recovered).toBeVisible();
   expect(guard.blocked()).toBe(0);
 });

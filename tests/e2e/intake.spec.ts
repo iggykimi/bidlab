@@ -43,7 +43,7 @@ test("manual tender without document appears in the library and opens", async ({
   await expect(page.getByTestId("tender-title")).toContainText(title);
 
   await page.goto("/");
-  await page.getByPlaceholder("Tías, 79411000…").fill(externalId);
+  await page.getByPlaceholder("Por ejemplo: Tías").fill(externalId);
   await expect(page.getByRole("button", { name: title })).toBeVisible();
   expect(guard.blocked()).toBe(0);
 });

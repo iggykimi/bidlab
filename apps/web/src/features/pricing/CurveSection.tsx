@@ -34,7 +34,7 @@ export function CurveSection({ state }: CurveProps) {
   const h = state.resultHypotheses ?? state.h;
   return (
     <Card aria-label="Curva precio-puntos">
-      <h2>Curva precio-puntos</h2>
+      <h2>¿Cuántos puntos da cada precio?</h2>
       {!result && (
         <p className="mt-2 text-sm">
           {inputsValid ? "Calculando tu resultado…" : "Corrige los valores marcados para ver la curva."}
