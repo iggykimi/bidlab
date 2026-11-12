@@ -72,22 +72,18 @@ function Field({
 }
 
 function Stepper({ step }: { step: 1 | 2 | 3 }) {
-  const steps = ["Identificar", "Añadir documento", "Tu empresa"];
+  const steps = ["Datos de la licitación", "Pliego en PDF", "Tu empresa"];
   return (
-    <ol aria-label="Pasos para dar de alta" className="flex flex-wrap gap-2">
+    <ol aria-label="Pasos para dar de alta" className="intake-steps">
       {steps.map((label, index) => {
         const current = index + 1 === step;
         return (
-          <li
-            key={label}
-            aria-current={current ? "step" : undefined}
-            className={
-              current
-                ? "rounded-full bg-primary px-3 py-1 text-sm font-semibold text-white"
-                : "rounded-full border border-border bg-white px-3 py-1 text-sm text-muted"
-            }
-          >
-            {`Paso ${index + 1}: ${label}`}
+          <li key={label} aria-current={current ? "step" : undefined}>
+            <span className="stepnum" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span className="sr-only">{`Paso ${index + 1}: `}</span>
+            {label}
           </li>
         );
       })}
@@ -144,8 +140,8 @@ function ImportSummary({ result }: { result: TenderImport }) {
             {doc.status === "downloaded" ? (
               <p className="text-base">
                 {"Guardado"}
-                {doc.size_bytes !== null && ` · ${formatBytesEs(doc.size_bytes)}`}
-                {doc.pages_count !== null && ` · ${doc.pages_count} páginas`}
+                {doc.size_bytes !== null && `, ${formatBytesEs(doc.size_bytes)}`}
+                {doc.pages_count !== null && `, ${doc.pages_count} páginas`}
               </p>
             ) : (
               <p className="text-base">
@@ -376,7 +372,7 @@ export function IntakePage() {
         Saltar al contenido
       </a>
       <p className="backrow">
-        <Link to="/">← Volver a mis licitaciones</Link>
+        <Link to="/">Volver a tus licitaciones</Link>
       </p>
       <h1 className="mt-2">Nueva licitación</h1>
       <div className="mt-3">
@@ -404,7 +400,7 @@ export function IntakePage() {
                 onSubmit={(e) => void handleImport(e)}
                 noValidate
                 aria-label="Importar desde la Plataforma de Contratación"
-                className="mt-4 rounded-xl border-2 border-primary bg-white p-4 sm:p-6"
+                className="surface sheet-lead mt-4"
               >
                 <label htmlFor="import-url" className="block text-lg font-semibold">
                   Pega el enlace de la licitación en la Plataforma de Contratación
@@ -440,14 +436,14 @@ export function IntakePage() {
                   </p>
                 )}
                 <Button data-testid="import-submit" type="submit" disabled={importing} className="mt-4 text-lg">
-                  {importing ? "Importando…" : "Importar"}
+                  {importing ? "Importando…" : "Importar la licitación"}
                 </Button>
               </form>
             )}
 
             {!imported && (
               <section aria-labelledby="intake-manual-heading" className="mt-10 border-t border-border pt-6">
-                <h3 id="intake-manual-heading">¿No está en la Plataforma? Créala a mano</h3>
+                <h3 id="intake-manual-heading">¿No está en la Plataforma de Contratación? Créala a mano</h3>
                 {!manualOpen ? (
                   <Button
                     data-testid="intake-manual"
@@ -660,7 +656,7 @@ export function IntakePage() {
                   {formatBytesEs(file.size)}
                   {uploadState && (
                     <>
-                      {" · Estado: "}
+                      {". Estado: "}
                       <span data-testid="intake-file-state" className="font-semibold text-ink">
                         {uploading ? "leyendo" : uploadState}
                       </span>

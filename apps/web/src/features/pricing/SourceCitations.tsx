@@ -2,7 +2,7 @@
 // evidence drawer; every label comes from workspace data, never computed.
 
 import type { Citation } from "../../api/client";
-import { Button } from "../../components/ui";
+import { CiteButton } from "../../components/ui";
 import { citationName, fuenteEs } from "../../lib/citationNames";
 
 interface Props {
@@ -11,24 +11,21 @@ interface Props {
   emptyText?: string;
 }
 
-/** Small "p. N" buttons, same pattern as the requirements matrix. The name starts
- * with the visible text so voice control and axe label-content-name-mismatch pass. */
+/** «Página N» page tabs, the same control as the requirements and citations tables. */
 export function SourceCitations({ citations, onSelect, emptyText }: Props) {
   if (citations.length === 0) {
     return <span className="text-xs text-muted">{emptyText ?? "Sin citas vinculadas"}</span>;
   }
   return (
-    <span className="inline-flex flex-wrap gap-1" role="group" aria-label="Citas que respaldan esta cifra">
+    <span className="inline-flex flex-wrap gap-2" role="group" aria-label="Citas que respaldan esta cifra">
       {citations.map((c) => (
-        <Button
+        <CiteButton
           key={c.id}
-          variant="chip"
+          page={c.page_number}
+          name={citationName(c.id)}
           onClick={() => onSelect(c)}
-          aria-label={`p. ${c.page_number}: ver cita (${citationName(c.id)})`}
-          title={`Página ${c.page_number} (${fuenteEs(c.match_status)})`}
-        >
-          p. {c.page_number}
-        </Button>
+          title={`${citationName(c.id)}, ${fuenteEs(c.match_status)}`}
+        />
       ))}
     </span>
   );

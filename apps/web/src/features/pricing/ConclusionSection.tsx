@@ -2,7 +2,6 @@
 // reales del resultado y tus hipótesis; sin rivales usa la variante corta.
 
 import { useEffect, useRef } from "react";
-import { Card } from "../../components/ui";
 import {
   discountPercentToRate,
   formatEurosHeadline,
@@ -64,9 +63,9 @@ export function ConclusionSection({ state }: Props) {
   if (!result) {
     if (!pending) return null;
     return (
-      <Card aria-label="Conclusión">
+      <section aria-label="Conclusión" className="kpi-conclusion">
         <p role="status">Calculando tu oferta…</p>
-      </Card>
+      </section>
     );
   }
 
@@ -104,7 +103,7 @@ export function ConclusionSection({ state }: Props) {
   } else if (h.noRivals) {
     sentences.push("Vas sin rivales, así que tus puntos están sin determinar.");
   } else if (!h.complete) {
-    sentences.push("Tus puntos están sin determinar. Marca “Tomar estos como todos los rivales” para calcularlos.");
+    sentences.push("Tus puntos están sin determinar. Marca «Son todos los rivales que se presentan» para calcularlos.");
   } else {
     sentences.push("Tus puntos están sin determinar.");
   }
@@ -125,11 +124,12 @@ export function ConclusionSection({ state }: Props) {
   }
 
   return (
-    <Card aria-label="Conclusión">
+    <section aria-label="Conclusión" className="kpi-conclusion">
+      <h3 className="kpi-label">En resumen</h3>
       {resultStale && (
         <p className="mb-1 text-sm text-muted">Cifras del cálculo anterior. Actualizando…</p>
       )}
       <CommittedConclusion text={sentences.join(" ")} />
-    </Card>
+    </section>
   );
 }

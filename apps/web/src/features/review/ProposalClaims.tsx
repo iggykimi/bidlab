@@ -5,7 +5,7 @@
 
 import { useState } from "react";
 import type { Citation, ClaimProposal, Workspace } from "../../api/client";
-import { Button, Card } from "../../components/ui";
+import { Card, CiteButton } from "../../components/ui";
 import { EvidenceDrawer, type EvidenceTarget } from "../evidence/EvidenceDrawer";
 import {
   citaEstadoEs,
@@ -38,11 +38,11 @@ export function ProposalClaims({ workspace, approved, onToggle }: Props) {
     <Card aria-label="Propuestas automáticas">
       <h2>¿Qué datos confirmas?</h2>
       <p className="mt-1 text-sm text-muted">
-        La máquina leyó tu documento. Marca solo lo que esté bien; lo demás se queda fuera.
+        La IA leyó tu documento. Marca solo lo que esté bien; lo que no marques no se usa.
       </p>
       <p className="mt-1 text-sm" data-testid="claim-counters">
-        {claims.length} {claims.length === 1 ? "propuesta" : "propuestas"} · {confirmed}{" "}
-        {confirmed === 1 ? "confirmada" : "confirmadas"} · {pending} por verificar.
+        {claims.length} {claims.length === 1 ? "propuesta" : "propuestas"}: {confirmed}{" "}
+        {confirmed === 1 ? "confirmada" : "confirmadas"} y {pending} por verificar.
       </p>
       <ul className="mt-3 grid gap-3">
         {claims.map((claim, index) => {
@@ -64,7 +64,7 @@ export function ProposalClaims({ workspace, approved, onToggle }: Props) {
                   <strong>{claimLabel(claim.key)}</strong>
                   <span className="text-muted">
                     {" "}
-                    · propuesta {index + 1} de {claims.length}
+                    (propuesta {index + 1} de {claims.length})
                   </span>
                   {claim.normalized_value !== null && claim.normalized_value !== undefined
                     ? `: ${String(claim.normalized_value)}${claim.unit ? ` ${claim.unit}` : ""}`
@@ -83,7 +83,7 @@ export function ProposalClaims({ workspace, approved, onToggle }: Props) {
               {joinClaimCitations(claim, stored).map((joined, i) => (
                 <div key={i} className="mt-2 rounded-lg bg-surface p-2 text-sm">
                   <p className="text-xs text-muted">
-                    {`Página ${joined.proposal.page_number} · Cita (${minuscula(citaEstadoEs(joined.verified?.match_status ?? null))})`}
+                    {`Página ${joined.proposal.page_number}. Cita: ${minuscula(citaEstadoEs(joined.verified?.match_status ?? null))}.`}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap">
                     «{joined.proposal.verbatim_excerpt}»
@@ -91,13 +91,12 @@ export function ProposalClaims({ workspace, approved, onToggle }: Props) {
                   {joined.verified && workspace.documents.some((doc) =>
                     doc.id === joined.verified?.document_id && doc.sha256 === joined.verified.document_sha256,
                   ) && (
-                    <Button
-                      variant="secondary"
+                    <CiteButton
                       className="mt-2"
+                      page={joined.proposal.page_number}
+                      name={claimLabel(claim.key)}
                       onClick={() => joined.verified && setEvidence({ citation: joined.verified })}
-                    >
-                      Ver página {joined.proposal.page_number} en el documento
-                    </Button>
+                    />
                   )}
                 </div>
               ))}

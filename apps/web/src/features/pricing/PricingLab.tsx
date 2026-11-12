@@ -30,9 +30,9 @@ export function PricingLab({ workspace }: Props) {
     if (own) {
       return (
         <section aria-label="Precio bloqueado" className="surface">
-          <h2>¿Por qué no puedes simular?</h2>
+          <h2>¿Por qué no puedes probar precios?</h2>
           <p className="mt-2 text-sm">
-            Aún no creas tu empresa. Sin tus costes no hay nada que calcular.
+            Aún no has creado tu empresa. Sin tus costes, BidLab no puede calcular tu beneficio.
           </p>
           <p className="mt-3 text-sm">
             <Link
@@ -47,7 +47,7 @@ export function PricingLab({ workspace }: Props) {
     }
     return (
       <p role="status" className="surface">
-        Carga el ejemplo desde la biblioteca para simular con la empresa de ejemplo.
+        Carga el ejemplo desde Tus licitaciones para probar precios con la empresa de ejemplo.
       </p>
     );
   }
@@ -55,17 +55,16 @@ export function PricingLab({ workspace }: Props) {
     // P0-1: never price this scope with another context's company.
     return (
       <section aria-label="Precio bloqueado" className="surface">
-        <h2>¿Por qué no puedes simular?</h2>
+        <h2>¿Por qué no puedes probar precios?</h2>
         <p className="mt-2 text-sm">
-          Tu sesión apunta a otra licitación. No mezclamos contextos: vuelve a la biblioteca y
-          abre esta licitación de nuevo.
+          Tu sesión apunta a otra licitación. Vuelve a Tus licitaciones y abre esta de nuevo.
         </p>
         <p className="mt-3 text-sm">
           <Link
             to="/"
             className="font-semibold text-primary underline hover:text-primary-ink"
           >
-            Volver a la biblioteca
+            Volver a Tus licitaciones
           </Link>
         </p>
       </section>
@@ -75,9 +74,9 @@ export function PricingLab({ workspace }: Props) {
     if (own) {
       return (
         <section aria-label="Precio bloqueado" className="surface">
-          <h2>¿Por qué no puedes simular?</h2>
+          <h2>¿Por qué no puedes probar precios?</h2>
           <p className="mt-2 text-sm">
-            Aún no apruebas la fórmula de puntos. Revísala primero y vuelve aquí.
+            Aún no has aprobado la fórmula de puntos. Revísala y vuelve aquí.
           </p>
           <p className="mt-3 text-sm">
             <Link
@@ -93,15 +92,15 @@ export function PricingLab({ workspace }: Props) {
     if (!scope || !rule) {
       return (
         <p role="alert" className="surface">
-          Esta licitación no tiene ámbito ni fórmula de puntos. No puedes simular nada.
+          Esta licitación no tiene fórmula de puntos. Añádela en Revisar para probar precios.
         </p>
       );
     }
     return (
       <p role="alert" className="surface">
         {rule.review_status === "blocked"
-          ? "La fórmula de puntos está bloqueada. No puedes simular hasta su revisión."
-          : "La fórmula de puntos aún no está revisada. No puedes simular hasta su revisión."}
+          ? "La fórmula de puntos está bloqueada. Revísala antes de probar precios."
+          : "La fórmula de puntos aún no está revisada. Revísala antes de probar precios."}
       </p>
     );
   }
@@ -117,7 +116,8 @@ export function PricingLab({ workspace }: Props) {
         <div className="pricing-discount">
           <DiscountSection state={state} />
         </div>
-        <div className="pricing-figures stack">
+        <div className="pricing-figures surface sheet-lead">
+          <h2 className="sr-only">Tu resultado con esta rebaja</h2>
           <KpiSection workspace={workspace} state={state} />
           <ConclusionSection state={state} />
         </div>

@@ -91,7 +91,7 @@ test("live: import a published tender and let Muse Spark read it", async ({ page
   await top(claims);
   await snap(page, "live-proposal", { claims });
 
-  const firstPage = claims.getByRole("button", { name: /Ver página \d+/ }).first();
+  const firstPage = claims.getByRole("button", { name: /Página \d+: ver cita/ }).first();
   if (await firstPage.isVisible()) {
     await firstPage.click();
     await expect(page.getByTestId("evidence-drawer")).toBeVisible();

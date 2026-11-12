@@ -62,9 +62,9 @@ function normalizado(s: string): string {
  * review of the rules using it, the rule itself, and engine use.
  */
 function reviewEs(status: string): string {
-  if (status === "approved") return "aprobada";
-  if (status === "blocked") return "bloqueada";
-  return "pendiente de ti";
+  if (status === "approved") return "Aprobada";
+  if (status === "blocked") return "Bloqueada";
+  return "Te falta revisarla";
 }
 
 /**
@@ -276,7 +276,7 @@ export function EvidenceDrawer({ workspace, target, onClose }: Props) {
           closing && "drawer-exit"
         )}
       >
-      <div className="flex items-start justify-between gap-3 border-b border-line p-4">
+      <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
         <div>
           <h2>Lo que dice el pliego</h2>
           <p data-testid="evidence-page" className="tnum mt-1 text-sm text-muted">
@@ -289,112 +289,79 @@ export function EvidenceDrawer({ workspace, target, onClose }: Props) {
       </div>
 
       <div
-        className="flex-1 overflow-y-auto p-4"
+        className="flex-1 overflow-y-auto bg-paper px-5 py-5"
         tabIndex={0}
         role="region"
         aria-label="Contenido de la cita, desplázate verticalmente"
       >
-        <nav aria-label="Rastro de la cita" data-testid="evidence-trail" className="mb-3">
-          <ol className="proof-trail">
+        <figure ref={quoteRef} className="quote-sheet" data-testid="evidence-quote">
+          <figcaption className="quote-folio">
+            <span>
+              <strong>{nombreDocumento}</strong>, cita de la página {citation.page_number}
+            </span>
+            <span>{textoEs(citation.match_status)}</span>
+          </figcaption>
+          <blockquote className="quote-text">
+            <mark>{citation.verbatim_excerpt}</mark>
+          </blockquote>
+          <p className="quote-source" data-testid="evidence-provenance">
+            {workspace.mode === "demo"
+              ? "Copia revisada del ejemplo. BidLab no redistribuye el PDF original."
+              : "Documento que has incorporado a esta licitación. Confirma cada dato antes de usarlo."}
+          </p>
+        </figure>
+
+        <nav aria-label="Rastro de la cita" data-testid="evidence-trail" className="mt-5">
+          <h3>¿Para qué sirve esta cita?</h3>
+          <ol className="proof-steps">
             <li>
-              <Button
-                variant="chip"
-                data-testid="evidence-trail-fuente"
-                onClick={scrollToQuote}
-                aria-label={`Fuente: cita localizada en la página ${citation.page_number}`}
-              >
-                Fuente · p. {citation.page_number}
-              </Button>
+              <button type="button" data-testid="evidence-trail-fuente" onClick={scrollToQuote}>
+                <span>
+                  <span className="proof-label">Fuente</span>
+                  <span className="proof-value">Página {citation.page_number} del pliego</span>
+                </span>
+              </button>
             </li>
             <li>
-              <Button
-                variant="chip"
-                data-testid="evidence-trail-revision"
-                onClick={() => go("?tab=revisar")}
-                aria-label={
-                  usingRules.length === 0
-                    ? "Revisión: esta cita no se usa en ninguna fórmula"
-                    : `Revisión humana: ${reviewEs(worstReview)}`
-                }
-              >
-                Revisión ·{" "}
-                {usingRules.length === 0
-                  ? "sin uso en fórmula"
-                  : singleRule !== null && singleRule !== undefined
-                    ? `${reviewEs(worstReview)} (rev. ${singleRule.revision})`
-                    : `${usingRules.length} fórmulas · ${reviewEs(worstReview)}`}
-              </Button>
+              <button type="button" data-testid="evidence-trail-revision" onClick={() => go("?tab=revisar")}>
+                <span>
+                  <span className="proof-label">Revisión</span>
+                  <span className="proof-value">
+                    {usingRules.length === 0
+                      ? "Ninguna fórmula usa esta cita"
+                      : singleRule !== null && singleRule !== undefined
+                        ? `${reviewEs(worstReview)} (versión ${singleRule.revision})`
+                        : `${usingRules.length} fórmulas: ${minuscula(reviewEs(worstReview))}`}
+                  </span>
+                </span>
+              </button>
             </li>
             <li>
-              <Button
-                variant="chip"
-                data-testid="evidence-trail-regla"
-                onClick={() => go("?tab=revisar")}
-                aria-label={
-                  singleRule === null || singleRule === undefined
-                    ? "Regla: sin fórmula asociada"
-                    : `Regla: máximo ${formatMaxPoints(singleRule.max_points)} puntos`
-                }
-              >
-                Regla ·{" "}
-                {singleRule !== null && singleRule !== undefined
-                  ? `máx. ${formatMaxPoints(singleRule.max_points)} puntos`
-                  : usingRules.length === 0
-                    ? "sin fórmula"
-                    : `${usingRules.length} fórmulas`}
-              </Button>
+              <button type="button" data-testid="evidence-trail-regla" onClick={() => go("?tab=revisar")}>
+                <span>
+                  <span className="proof-label">Fórmula de puntos</span>
+                  <span className="proof-value">
+                    {singleRule !== null && singleRule !== undefined
+                      ? `Hasta ${formatMaxPoints(singleRule.max_points)} puntos`
+                      : usingRules.length === 0
+                        ? "Sin fórmula de puntos"
+                        : `${usingRules.length} fórmulas`}
+                  </span>
+                </span>
+              </button>
             </li>
             <li>
-              <Button
-                variant="chip"
-                data-testid="evidence-trail-decision"
-                onClick={() => go("?tab=precio#tu-calculo")}
-                aria-label={
-                  feedsEngine
-                    ? "Decisión: este dato alimenta el cálculo"
-                    : "Decisión: este dato no alimenta ningún cálculo"
-                }
-              >
-                Decisión · {feedsEngine ? "alimenta el cálculo" : "no alimenta ningún cálculo"}
-              </Button>
+              <button type="button" data-testid="evidence-trail-decision" onClick={() => go("?tab=precio#tu-calculo")}>
+                <span>
+                  <span className="proof-label">Cálculo</span>
+                  <span className="proof-value">
+                    {feedsEngine ? "Entra en tu cálculo de precio" : "No entra en ningún cálculo"}
+                  </span>
+                </span>
+              </button>
             </li>
           </ol>
         </nav>
-        <div className="mb-3 rounded-lg bg-surface p-3" data-testid="evidence-provenance">
-          <h3 className="font-semibold">De dónde sale esta cita</h3>
-          <p className="mt-1 text-sm">
-            {workspace.mode === "demo"
-              ? "Copia revisada del ejemplo. Aquí no se redistribuye el PDF original."
-              : "Tu propio documento, incorporado por ti a esta licitación."}
-          </p>
-        </div>
-        <dl className="grid gap-2 text-sm">
-          <div>
-            <dt className="font-medium text-muted">Documento</dt>
-            <dd>
-              <p>{nombreDocumento}</p>
-              <p className="mt-1">
-                {workspace.mode === "demo"
-                  ? "Documento de consulta del ejemplo revisado."
-                  : "Documento que has incorporado a esta licitación. Confirma cada dato antes de usarlo."}
-              </p>
-            </dd>
-          </div>
-          <div>
-            <dt className="font-medium text-muted">
-              {duplicate
-                ? "Cita y texto de la página (el mismo texto)"
-                : `Cita de la página ${citation.page_number} (${minuscula(textoEs(citation.match_status))})`}
-            </dt>
-            <dd
-              ref={quoteRef}
-              className="mt-1 rounded-lg bg-surface p-3"
-              data-testid="evidence-quote"
-            >
-              {citation.verbatim_excerpt}
-            </dd>
-          </div>
-        </dl>
 
         <TechnicalDetails
           className="mt-3"
@@ -430,7 +397,7 @@ export function EvidenceDrawer({ workspace, target, onClose }: Props) {
           </Button>
           {page !== citation.page_number && (
             <Button variant="secondary" onClick={() => setPage(citation.page_number)}>
-              Volver a la cita (p. {citation.page_number})
+              Volver a la página {citation.page_number}
             </Button>
           )}
         </div>
@@ -448,8 +415,8 @@ export function EvidenceDrawer({ workspace, target, onClose }: Props) {
           {pageQuery.isError && (
             <p role="alert" className="mt-2 text-sm text-error">
               {pageQuery.error instanceof ApiError && pageQuery.error.status === 404
-                ? `La página ${page} no está en la copia revisada.`
-                : "No pudimos cargar la página. Prueba con otra página."}
+                ? `La página ${page} no está en la copia revisada. Vuelve a la página ${citation.page_number}.`
+                : "No pudimos cargar la página. Pulsa «Página anterior» o «Página siguiente» para probar otra."}
             </p>
           )}
           {pageQuery.data &&

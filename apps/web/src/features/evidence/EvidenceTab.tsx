@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Workspace } from "../../api/client";
 import { TechnicalDetails } from "../../components/TechnicalDetails";
-import { Button } from "../../components/ui";
+import { CiteButton } from "../../components/ui";
 import { citationName, textoEs } from "../../lib/citationNames";
 import { formatFechaNormal } from "../../lib/format";
 import { isOwnTender } from "../review/ownTender";
@@ -16,13 +16,12 @@ function tituloDocumento(kind: string): string {
   return kind === "pcap" ? "Pliego de condiciones (PCAP)" : "Documento de la licitación";
 }
 
-function lineaDocumento(kind: string, pages: number): string {
-  const que = kind === "pcap" ? "Pliego de condiciones" : "Documento";
-  return `${pages} páginas · ${que}`;
+function lineaDocumento(pages: number): string {
+  return pages === 1 ? "1 página." : `${pages} páginas.`;
 }
 
 /**
- * Dónde ha mirado la revisión (BL-V2-07). Cuenta citas y páginas distintas
+ * Qué páginas hemos leído (BL-V2-07). Cuenta citas y páginas distintas
  * por documento desde el workspace; no inventa cobertura. La tarjeta
  * gemela de Revisar añade lo enviado al modelo cuando hay un trabajo.
  */
@@ -35,12 +34,12 @@ function CoverageCard({ workspace }: Props) {
   const totalCites = lines.reduce((n, line) => n + line.cites, 0);
   const own = isOwnTender(workspace.tender);
   return (
-    <section aria-label="Cobertura de la revisión" data-testid="coverage-card">
-      <h2 className="font-semibold">Dónde hemos mirado</h2>
-      {!own && <p className="mt-1 text-sm">Esta es una demostración curada.</p>}
-      <p className="mt-1 text-sm text-muted">
+    <section aria-label="Cobertura de la revisión" data-testid="coverage-card" className="surface">
+      <h2>¿Qué páginas hemos leído?</h2>
+      {!own && <p className="text-sm">Es un ejemplo preparado a mano.</p>}
+      <p className="mt-1 text-sm">
         {totalCites === 0
-          ? "Aún no hay citas: nada revisado todavía."
+          ? "Aún no hay citas. Nadie ha revisado el pliego todavía."
           : `${totalCites} ${totalCites === 1 ? "cita" : "citas"} en total.`}
       </p>
       <ul className="mt-2 grid gap-1 text-sm">
@@ -53,14 +52,10 @@ function CoverageCard({ workspace }: Props) {
         ))}
       </ul>
       {workspace.documents.length > 0 && (
-        <>
-          <p className="mt-2 text-sm">
-            Este análisis ha priorizado algunas páginas. No sustituye una revisión integral.
-          </p>
-          <p className="mt-1 text-sm">
-            Cómo completar la revisión: abre el PDF original y coteja cada requisito a mano.
-          </p>
-        </>
+        <p className="mt-2 text-sm">
+          Estas citas no cubren el pliego entero. Antes de presentarte, lee el PDF original y
+          comprueba cada requisito.
+        </p>
       )}
     </section>
   );
@@ -83,119 +78,68 @@ export function EvidenceTab({ workspace }: Props) {
 
   return (
     <div className="grid gap-4 [&>*]:min-w-0">
-      <section aria-label="Documentos" className="surface">
-        <h2>Documentos</h2>
-        {workspace.documents.length === 0 && (
-          <p className="mt-2 text-sm">Aún no hay documentos en esta licitación.</p>
-        )}
-        <ul className="mt-2 space-y-2 text-sm">
-          {workspace.documents.map((d) => (
-            <li key={d.id} className="rounded-lg border border-line p-3">
-              <p className="font-semibold">{tituloDocumento(d.kind)}</p>
-              <p className="tnum mt-1">{lineaDocumento(d.kind, d.pages_count)}</p>
-              <p className="mt-1">Mostramos solo las citas, no el PDF completo.</p>
-              {d.source_url && (
-                <a
-                  href={d.source_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-primary underline"
-                >
-                  Ver en la web oficial
-                </a>
-              )}
-              <TechnicalDetails
-                className="mt-2"
-                items={[
-                  { label: "Tipo de documento", value: d.kind },
-                  { label: "Derechos", value: d.rights_status },
-                  { label: "Lectura", value: d.parse_status },
-                  { label: "SHA-256", value: d.sha256 },
-                  { label: "Identificador", value: d.id },
-                ]}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section
-        aria-label="Dónde lo dice el pliego"
-        className="surface"
-      >
-      <CoverageCard workspace={workspace} />
-        <h2 className="mt-4">Dónde lo dice el pliego</h2>
-        <p className="mt-1 text-sm text-muted">
-          Cada cifra respaldada enlaza con la página del pliego donde aparece. «Copiado tal
-          cual» quiere decir que la cita reproduce el pliego palabra por palabra.
+      <section aria-label="Dónde lo dice el pliego" className="surface">
+        <h2>¿Dónde lo dice el pliego?</h2>
+        <p className="text-sm text-muted">
+          Cada dato lleva su página. Pulsa la página para leer la frase exacta del pliego.
         </p>
         {overflows && (
           <p className="mt-2 text-sm" data-testid="citations-scroll-hint">
-            Desliza a la derecha para ver más →
+            Desliza la tabla hacia la izquierda para ver todas las columnas.
           </p>
         )}
         <div
           ref={scrollRef}
-          className="table-scroll mt-2 overflow-x-auto"
+          className="table-scroll mt-3 overflow-x-auto"
           tabIndex={0}
           role="region"
           aria-label="Tabla de citas, desplázate horizontalmente"
         >
-          <table className="w-full min-w-[560px] border-collapse text-sm">
+          <table className="w-full min-w-[520px] border-collapse text-sm">
             <thead>
               <tr className="text-left">
-                <th scope="col" className="border-b border-border p-2">
-                  Dato respaldado
+                <th scope="col" className="border-b-2 border-ink p-2">
+                  Dato
                 </th>
-                <th scope="col" className="border-b border-border p-2">
-                  <span className="sr-only">Ver cita</span>
+                <th scope="col" className="border-b-2 border-ink p-2">
+                  Página del pliego
                 </th>
-                <th scope="col" className="border-b border-border p-2">
-                  Página
-                </th>
-                <th scope="col" className="border-b border-border p-2">
-                  Texto
+                <th scope="col" className="border-b-2 border-ink p-2">
+                  Cómo se copió
                 </th>
               </tr>
             </thead>
             <tbody>
               {workspace.citations.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="p-4 text-center text-muted">
-                    Aún no hay citas del pliego vinculadas a las cifras.
+                  <td colSpan={3} className="p-4 text-muted">
+                    Aún no hay citas. Añade el pliego en Revisar para que cada cifra tenga su página.
                   </td>
                 </tr>
               )}
               {workspace.citations.map((c) => (
                 <tr key={c.id}>
-                  <td className="max-w-md border-b border-line p-2">{citationName(c.id)}</td>
+                  <td className="max-w-md border-b border-line p-2 align-middle">{citationName(c.id)}</td>
                   <td className="border-b border-line p-2">
-                    <Button
-                      variant="chip"
-                      className="min-h-[48px]"
+                    <CiteButton
+                      page={c.page_number}
+                      name={citationName(c.id)}
                       onClick={() => setEvidence({ citation: c })}
-                      aria-label={`Ver página ${c.page_number} de ${citationName(c.id)}`}
-                    >
-                      Ver página {c.page_number}
-                    </Button>
+                    />
                   </td>
-                  <td className="tnum border-b border-line p-2">{c.page_number}</td>
-                  <td className="border-b border-line p-2">{textoEs(c.match_status)}</td>
+                  <td className="border-b border-line p-2 align-middle">{textoEs(c.match_status)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        {workspace.citations.length > 0 && (
-          <TechnicalDetails
-            className="mt-3"
-            items={workspace.citations.map((c) => ({ label: citationName(c.id), value: c.id }))}
-          />
-        )}
+        <p className="mt-3 text-sm text-muted">
+          «Copiado tal cual» quiere decir que la cita repite el pliego palabra por palabra.
+        </p>
         {workspace.tender.deadline_at && (
-          <p className="mt-3 text-sm">
-            El plazo ({formatFechaNormal(workspace.tender.deadline_at)}) no está en el pliego:
-            viene del{" "}
+          <p className="mt-2 text-sm">
+            El plazo ({formatFechaNormal(workspace.tender.deadline_at)}) no sale del pliego: sale
+            del{" "}
             <a
               href={workspace.tender.source_url}
               target="_blank"
@@ -207,6 +151,51 @@ export function EvidenceTab({ workspace }: Props) {
             .
           </p>
         )}
+        {workspace.citations.length > 0 && (
+          <TechnicalDetails
+            className="mt-3"
+            items={workspace.citations.map((c) => ({ label: citationName(c.id), value: c.id }))}
+          />
+        )}
+      </section>
+
+      <CoverageCard workspace={workspace} />
+
+      <section aria-label="Documentos" className="surface">
+        <h2>Documentos de esta licitación</h2>
+        {workspace.documents.length === 0 && (
+          <p className="text-sm">
+            Aún no hay documentos. Añade el pliego en PDF desde Revisar.
+          </p>
+        )}
+        <ul className="grid gap-3 text-sm">
+          {workspace.documents.map((d) => (
+            <li key={d.id} className="border-t border-line pt-3 first:border-t-0 first:pt-0">
+              <p className="font-bold">{tituloDocumento(d.kind)}</p>
+              <p className="tnum">{lineaDocumento(d.pages_count)} BidLab muestra solo las citas, no el PDF completo.</p>
+              {d.source_url && (
+                <a
+                  href={d.source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[48px] items-center font-bold text-primary underline"
+                >
+                  Ver el documento en la web oficial
+                </a>
+              )}
+              <TechnicalDetails
+                className="mt-1"
+                items={[
+                  { label: "Tipo de documento", value: d.kind },
+                  { label: "Derechos", value: d.rights_status },
+                  { label: "Lectura", value: d.parse_status },
+                  { label: "SHA-256", value: d.sha256 },
+                  { label: "Identificador", value: d.id },
+                ]}
+              />
+            </li>
+          ))}
+        </ul>
       </section>
 
       {evidence && (

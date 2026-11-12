@@ -59,7 +59,7 @@ describe("painted pricing context", () => {
 
   it("describes a declared company cost without calling it invented", () => {
     const html = render(<KpiSection workspace={workspace} state={state()} />);
-    expect(html).toContain("Es el coste declarado de tu empresa.");
+    expect(html).toContain("Es el coste que declaraste.");
     expect(html).not.toContain("Es un dato de ejemplo.");
     expect(html).not.toContain("Es un dato inventado.");
     expect(html).toContain("rebaja del 5,0 %");
@@ -68,7 +68,7 @@ describe("painted pricing context", () => {
   it("labels example costs explicitly", () => {
     const html = render(<KpiSection workspace={workspace} state={state({ companySynthetic: true })} />);
     expect(html).toContain("Es un dato de ejemplo.");
-    expect(html).not.toContain("Es el coste declarado de tu empresa.");
+    expect(html).not.toContain("Es el coste que declaraste.");
   });
 
   it("cannot save while painted figures belong to an earlier draft", () => {

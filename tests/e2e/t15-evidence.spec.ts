@@ -62,7 +62,7 @@ test.describe("T15 desktop 1280x720", () => {
     page.on("request", (req) => {
       if (req.url().includes("/documents/") && req.url().endsWith("/image")) imageRequests += 1;
     });
-    const opener = page.getByRole("button", { name: /Ver página \d+ de / }).first();
+    const opener = page.getByRole("button", { name: /Página \d+: ver cita/ }).first();
     await opener.click();
     const drawer = page.getByTestId("evidence-drawer");
     await expect(drawer).toBeVisible();
@@ -185,7 +185,7 @@ test.describe("T15 desktop 1280x720", () => {
     await openTab(page, "Citas");
     // Fail the render fetch once: content exists, the image does not load.
     await page.route("**/documents/*/pages/*/image", (route) => route.abort());
-    const opener = page.getByRole("button", { name: /Ver página 1 de / }).first();
+    const opener = page.getByRole("button", { name: /Página 1: ver cita/ }).first();
     await opener.click();
     const drawer = page.getByTestId("evidence-drawer");
     await expect(drawer).toBeVisible();
@@ -286,7 +286,7 @@ test.describe("T15 desktop 1280x720", () => {
     await page.reload();
     await expect(page.getByTestId("tender-title")).toContainText(title);
     await openTab(page, "Citas");
-    const opener = page.getByRole("button", { name: /Ver página 1 de / }).first();
+    const opener = page.getByRole("button", { name: /Página 1: ver cita/ }).first();
     await opener.click();
     const drawer = page.getByTestId("evidence-drawer");
     await expect(drawer).toBeVisible();
@@ -306,19 +306,19 @@ test.describe("T15 desktop 1280x720", () => {
     await openTab(page, "Revisar");
     // BL-V2-09: contadores reales e identidad de propuesta.
     await expect(page.getByTestId("claim-counters")).toContainText(
-      "1 propuesta · 0 confirmadas · 1 por verificar."
+      "1 propuesta: 0 confirmadas y 1 por verificar."
     );
     await expect(page.getByText("propuesta 1 de 1")).toBeVisible();
     const state = page.getByTestId("claim-review-state-pbl_net");
     await expect(state).toContainText("Por verificar");
-    const citeLine = page.getByText("Cita (copiado tal cual)");
+    const citeLine = page.getByText("Cita: copiado tal cual.");
     await expect(citeLine).toBeVisible();
     await page.getByTestId("claim-approve-pbl_net").check();
     await expect(state).toContainText("Lo confirmas");
     await expect(page.getByTestId("claim-counters")).toContainText(
-      "1 propuesta · 1 confirmada · 0 por verificar."
+      "1 propuesta: 1 confirmada y 0 por verificar."
     );
-    await expect(citeLine).toContainText("Cita (copiado tal cual)");
+    await expect(citeLine).toContainText("Cita: copiado tal cual.");
     expect(guard.blocked()).toBe(0);
   });
 });
@@ -330,7 +330,7 @@ test.describe("T15 mobile 390x844", () => {
     const guard = await installOfflineGuard(page);
     await loadDemo(page);
     await openTab(page, "Citas");
-    const opener = page.getByRole("button", { name: /Ver página \d+ de / }).first();
+    const opener = page.getByRole("button", { name: /Página \d+: ver cita/ }).first();
     await opener.click();
     const drawer = page.getByTestId("evidence-drawer");
     await expect(drawer).toBeVisible();
@@ -357,15 +357,15 @@ test.describe("V3 proof trail", () => {
     const drawer = page.getByTestId("evidence-drawer");
     await expect(drawer).toBeVisible();
     const trail = drawer.getByTestId("evidence-trail");
-    await expect(trail.getByTestId("evidence-trail-fuente")).toContainText("Fuente \u00b7 p. 10");
+    await expect(trail.getByTestId("evidence-trail-fuente")).toContainText("P\u00e1gina 10 del pliego");
     await expect(trail.getByTestId("evidence-trail-revision")).toContainText(
-      "Revisi\u00f3n \u00b7 aprobada (rev. 1)"
+      "Aprobada (versi\u00f3n 1)"
     );
     await expect(trail.getByTestId("evidence-trail-regla")).toContainText(
-      "Regla \u00b7 m\u00e1x. 49 puntos"
+      "Hasta 49 puntos"
     );
     await expect(trail.getByTestId("evidence-trail-decision")).toContainText(
-      "Decisi\u00f3n \u00b7 alimenta el c\u00e1lculo"
+      "Entra en tu c\u00e1lculo de precio"
     );
     await trail.getByTestId("evidence-trail-revision").click();
     await expect(page).toHaveURL(/tab=revisar/);
@@ -391,15 +391,15 @@ test.describe("V3 proof trail", () => {
     const guard = await installOfflineGuard(page);
     await loadDemo(page);
     await openTab(page, "Requisitos");
-    await page.getByRole("button", { name: /Ver página 6 en el pliego/ }).first().click();
+    await page.getByRole("button", { name: /Página 6: ver cita/ }).first().click();
     const drawer = page.getByTestId("evidence-drawer");
     await expect(drawer).toBeVisible();
     const trail = drawer.getByTestId("evidence-trail");
-    await expect(trail.getByTestId("evidence-trail-fuente")).toContainText("Fuente \u00b7 p. 6");
-    await expect(trail.getByTestId("evidence-trail-revision")).toContainText("sin uso en f\u00f3rmula");
-    await expect(trail.getByTestId("evidence-trail-regla")).toContainText("sin f\u00f3rmula");
+    await expect(trail.getByTestId("evidence-trail-fuente")).toContainText("P\u00e1gina 6 del pliego");
+    await expect(trail.getByTestId("evidence-trail-revision")).toContainText("Ninguna f\u00f3rmula usa esta cita");
+    await expect(trail.getByTestId("evidence-trail-regla")).toContainText("Sin f\u00f3rmula de puntos");
     await expect(trail.getByTestId("evidence-trail-decision")).toContainText(
-      "no alimenta ning\u00fan c\u00e1lculo"
+      "No entra en ning\u00fan c\u00e1lculo"
     );
     const region = drawer.locator('[aria-label="Contenido de la cita, desplázate verticalmente"]');
     await region.evaluate((el) => el.scrollTo(0, el.scrollHeight));
@@ -423,7 +423,7 @@ test.describe("V3 proof trail mobile 390x844", () => {
     const guard = await installOfflineGuard(page);
     await loadDemo(page);
     await openTab(page, "Citas");
-    await page.getByRole("button", { name: /Ver página \d+ de / }).first().click();
+    await page.getByRole("button", { name: /Página \d+: ver cita/ }).first().click();
     const drawer = page.getByTestId("evidence-drawer");
     await expect(drawer).toBeVisible();
     const trail = drawer.getByTestId("evidence-trail");

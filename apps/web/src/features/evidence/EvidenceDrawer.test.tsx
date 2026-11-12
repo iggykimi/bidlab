@@ -30,23 +30,23 @@ describe("evidence source identity", () => {
     const html = render("manual");
     expect(html).toContain("Documento que has incorporado a esta licitación.");
     expect(html).toContain("Confirma cada dato antes de usarlo.");
-    expect(html).not.toContain("Documento de consulta del ejemplo revisado.");
+    expect(html).not.toContain("Copia revisada del ejemplo.");
   });
 
   it("shows an honest proof trail without inventing rule use", () => {
     const html = render("demo");
     expect(html).toContain("evidence-trail");
     expect(html).toContain("Fuente");
-    expect(html).toContain("sin uso en f\u00f3rmula");
-    expect(html).toContain("sin f\u00f3rmula");
-    expect(html).toContain("no alimenta ning\u00fan c\u00e1lculo");
+    expect(html).toContain("Ninguna f\u00f3rmula usa esta cita");
+    expect(html).toContain("Sin f\u00f3rmula de puntos");
+    expect(html).toContain("No entra en ning\u00fan c\u00e1lculo");
   });
 
   it("keeps the curated example label separate from an uploaded source", () => {
     const html = render("demo");
-    expect(html).toContain("Documento de consulta del ejemplo revisado.");
+    expect(html).toContain("Copia revisada del ejemplo.");
     expect(html).not.toContain("Documento que has incorporado");
-    expect(html).toContain("Cita de la página 3");
+    expect(html).toContain("cita de la página 3");
     expect(html).toContain("Página 3 de 12");
   });
 });

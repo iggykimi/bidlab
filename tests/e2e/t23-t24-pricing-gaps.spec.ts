@@ -17,11 +17,11 @@ test("T23 incomplete set declares unknown score and anomaly, economics intact", 
   await openPricing(page);
 
   const completeness = page.getByTestId("rival-completeness");
-  await expect(completeness).toContainText("Tomas estos como todos los rivales");
-  await expect(completeness).toContainText("mínimos por grupo");
+  await expect(completeness).toContainText("Cuentas con todos los rivales");
+  await expect(completeness).toContainText("la más barata de cada grupo");
 
   await page.getByTestId("rivals-complete").uncheck();
-  await expect(completeness).toContainText("Supones un conjunto incompleto");
+  await expect(completeness).toContainText("Te faltan rivales");
   await expect(completeness).toContainText("la oferta más barata");
   await expect(page.getByTestId("economic-score")).toContainText("Sin determinar");
   await expect(page.getByTestId("anomaly-status")).toContainText("Sin determinar");
@@ -29,9 +29,9 @@ test("T23 incomplete set declares unknown score and anomaly, economics intact", 
   await expect(page.getByTestId("profit-net")).toContainText("22.419,20");
 
   await page.getByTestId("rivals-complete").check();
-  await page.getByText("Opciones avanzadas").click();
+  await page.getByText("¿Algún rival es de la misma empresa?").click();
   await page.getByTestId("groups-confirmed").uncheck();
-  await expect(completeness).toContainText("sin confirmar");
+  await expect(completeness).toContainText("Te falta confirmar los grupos");
   await expect(page.getByTestId("anomaly-status")).toContainText("Sin determinar");
   await expect(page.getByTestId("economic-score")).toContainText("46,4 de 49");
   expect(guard.blocked()).toBe(0);
@@ -56,7 +56,7 @@ test("T23 group references show backend minima, mean, threshold and branch", asy
   await expect(refs).toContainText("art. 149 LCSP");
   await expect(page.getByTestId("anomaly-detail")).toContainText("3 ofertas de referencia");
 
-  await page.getByText("Opciones avanzadas").click();
+  await page.getByText("¿Algún rival es de la misma empresa?").click();
   await page.getByTestId("groups-confirmed").uncheck();
   await expect(refs).toContainText("Referencias sin determinar");
   await expect(refs).toContainText("Confirma los grupos");
@@ -69,18 +69,18 @@ test("T24 every figure links to its source or citation", async ({ page }) => {
   await loadDemo(page);
   await openPricing(page);
 
-  await expect(page.getByRole("link", { name: "Fuente oficial" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Anuncio oficial" })).toBeVisible();
   await expect(page.getByTestId("source-hashes")).toContainText("Detalles técnicos");
   await expect(page.getByTestId("source-hashes")).toContainText("copia del anuncio oficial");
 
   const kpis = page.locator("section[aria-label='Indicadores']");
-  await kpis.getByRole("button", { name: /p\. 10: ver cita/ }).first().click();
+  await kpis.getByRole("button", { name: /Página 10: ver cita/ }).first().click();
   await expect(page.getByTestId("evidence-drawer")).toBeVisible();
   await expect(page.getByTestId("evidence-page")).toContainText("Página 10 de 41");
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("evidence-drawer")).toBeHidden();
 
-  await kpis.getByRole("button", { name: /p\. 20: ver cita/ }).first().click();
+  await kpis.getByRole("button", { name: /Página 20: ver cita/ }).first().click();
   await expect(page.getByTestId("evidence-drawer")).toBeVisible();
   await expect(page.getByTestId("evidence-page")).toContainText("Página 20 de 41");
   await page.keyboard.press("Escape");

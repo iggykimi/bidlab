@@ -47,7 +47,8 @@ export function DecisionTraceBar({ workspace }: { workspace: Workspace }) {
   });
 
   return (
-    <nav aria-label="Rastro de decisión" data-testid="decision-trace">
+    <nav aria-label="Rastro de decisión" data-testid="decision-trace" className="surface">
+      <h2>¿Cómo va tu expediente?</h2>
       <ol className="trace-bar">
         {steps.map((step, index) => (
           <li key={step.id} data-state={step.state}>
@@ -60,9 +61,9 @@ export function DecisionTraceBar({ workspace }: { workspace: Workspace }) {
                   <Link to={step.href}>{step.label}</Link>
                 ) : (
                   <span>{step.label}</span>
-                )}{" "}
-                <span className="trace-state">· {TRACE_STATE_ES[step.state]}</span>
+                )}
               </p>
+              <p className="trace-state">{TRACE_STATE_ES[step.state]}</p>
               <p className="trace-detail">{step.detail}</p>
             </div>
           </li>

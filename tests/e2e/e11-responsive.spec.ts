@@ -22,7 +22,7 @@ test.describe("E11 desktop 1280x720", () => {
     expect(overflowX).toBeLessThanOrEqual(1);
 
     await openTab(page, "Requisitos");
-    await page.getByRole("button", { name: /Ver página 6 en el pliego/ }).first().focus();
+    await page.getByRole("button", { name: /Página 6: ver cita/ }).first().focus();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("evidence-drawer")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -71,7 +71,7 @@ test.describe("E11 mobile 390x844", () => {
     const guard = await installOfflineGuard(page);
     await loadDemo(page);
     await openTab(page, "Requisitos");
-    await page.getByRole("button", { name: /Ver página 6 en el pliego/ }).first().focus();
+    await page.getByRole("button", { name: /Página 6: ver cita/ }).first().focus();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("evidence-drawer")).toBeVisible();
     await page.keyboard.press("Escape");

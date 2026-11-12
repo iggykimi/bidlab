@@ -82,7 +82,7 @@ test("capture 01-07 desktop presentation shots", async ({ page }) => {
   await expect(page.getByTestId("price-net")).toContainText("100.585,60");
   const opener = page
     .locator("section[aria-label='Indicadores']")
-    .getByRole("button", { name: /p\. 10: ver cita/ })
+    .getByRole("button", { name: /Página 10: ver cita/ })
     .first();
   await opener.click();
   await expect(page.getByTestId("evidence-drawer")).toBeVisible();
@@ -108,15 +108,15 @@ test("capture 09 radar presentation shot", async ({ page }) => {
   await expect(page.getByTestId("demo-badge")).toContainText("Tus datos");
 
   await openTab(page, "Revisar");
-  await expect(page.getByTestId("radar-empty")).toContainText("Sin pares comparables");
-  await expect(page.getByTestId("radar-synthetic-badge")).toContainText("Ejemplo sintético");
+  await expect(page.getByTestId("radar-empty")).toContainText("Ninguna contradicción por ahora.");
+  await expect(page.getByTestId("radar-synthetic-badge")).toContainText("Ejemplo inventado");
   const card = page.getByTestId("radar-synthetic");
   await expect(card).toContainText("Duración en meses");
   await expect(card).toContainText("Página 2");
   await expect(card).toContainText("Página 3");
   await expect(card).toContainText("¿Ambos documentos hablan de la misma prestación inicial?");
   await page
-    .getByRole("heading", { name: "Radar de incoherencias" })
+    .getByRole("heading", { name: "¿Se contradicen tus documentos?" })
     .evaluate((el) => el.scrollIntoView({ block: "start" }));
   await shot(page, "09-radar.png");
 });
@@ -135,8 +135,8 @@ test("capture 10 techo presentation shot", async ({ page }) => {
   await section.getByLabel("Paso de la malla en tanto por ciento").fill("0.5");
   await section.getByLabel("Tu coste sin impuestos en € (coma o punto)").fill("80000,00");
   await section.getByLabel("Periodo en meses").fill("24");
-  await section.getByLabel("Rival A · precio sin impuestos en €").fill("106502,40");
-  await section.getByLabel("Rival B · precio sin impuestos en €").fill("112419,20");
+  await section.getByLabel("Precio del rival A sin impuestos en €").fill("106502,40");
+  await section.getByLabel("Precio del rival B sin impuestos en €").fill("112419,20");
   await section.getByLabel("Puntos por precio mínimos").fill("47");
   await section.getByLabel("Beneficio mínimo en € (coma o punto)").fill("8000");
   await section.getByTestId("stress-run").click();

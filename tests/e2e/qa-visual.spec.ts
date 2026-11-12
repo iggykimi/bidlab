@@ -73,7 +73,7 @@ test.describe("T30 visual QA desktop 1280x720", () => {
 
     await openTab(page, "Informe");
     await expect(page.getByTestId("report-note-input")).toHaveAccessibleName(
-      "Tus notas (saldrán tal cual en el informe)"
+      "Tu nota (sale tal cual en el informe)"
     );
     await page.screenshot({ path: "test-results/qa-desktop-informe.png" });
     await noHorizontalOverflow(page, "informe escritorio");
@@ -88,7 +88,7 @@ test.describe("T30 visual QA desktop 1280x720", () => {
 
     const opener = page
       .locator("section[aria-label='Indicadores']")
-      .getByRole("button", { name: /p\. 10: ver cita/ })
+      .getByRole("button", { name: /Página 10: ver cita/ })
       .first();
     await opener.click();
     const drawer = page.getByTestId("evidence-drawer");
@@ -117,7 +117,7 @@ test.describe("T30 visual QA desktop 1280x720", () => {
     await expect(page.getByTestId("discount-input")).toHaveAccessibleName("Escribe tu rebaja (%)");
     await expect(page.getByTestId("discount-slider")).toHaveAccessibleName("Rebaja en tanto por ciento");
     await expect(page.getByTestId("rival-a-price")).toHaveAccessibleName(
-      "Rival A · precio sin IGIC en € (coma o punto)"
+      "Precio del rival A sin IGIC (€, coma o punto)"
     );
     await expect(page.getByTestId("scenario-name")).toHaveAccessibleName(/Nombre de tu prueba/);
     await expect(
@@ -185,7 +185,7 @@ test.describe("T30 visual QA mobile 390x844", () => {
     // El cajón ocupa todo el ancho en móvil y sigue siendo usable.
     const opener = page
       .locator("section[aria-label='Indicadores']")
-      .getByRole("button", { name: /p\. 10: ver cita/ })
+      .getByRole("button", { name: /Página 10: ver cita/ })
       .first();
     await opener.click();
     await expect(page.getByTestId("evidence-drawer")).toBeVisible();

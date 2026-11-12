@@ -2,7 +2,7 @@
 // Solo muestra cadenas del backend con los formatos de presentación.
 
 import type { Workspace } from "../../api/client";
-import { Card, Crossfade } from "../../components/ui";
+import { Crossfade } from "../../components/ui";
 import {
   discountPercentToRate,
   formatEurosExact,
@@ -67,7 +67,7 @@ export function KpiSection({ workspace, state }: Props) {
     <section
       aria-label="Indicadores"
       aria-busy={pending || resultStale}
-      className="grid grid-cols-1 items-start gap-3"
+      className="kpis"
     >
       {resultStale && (
         <p
@@ -84,9 +84,9 @@ export function KpiSection({ workspace, state }: Props) {
           ? `Valores actualizados: precio ${formatEurosExact(result.price_net)}${flagged ? ". Zona de aviso: verifica el criterio de baja anormal" : ""}`
           : "Calculando tu resultado…"}
       </span>
-      <Card as="div" pad="sm">
-        <h3 className="mb-1 text-base font-semibold text-muted">Tu oferta (sin {impuesto})</h3>
-        <p data-testid="price-net" className="tnum text-2xl font-bold">
+      <div className="kpi kpi-price">
+        <h3 className="kpi-label">Tu oferta sin {impuesto}</h3>
+        <p data-testid="price-net" className="kpi-hero tnum">
           <Crossfade key={result ? result.price_net : "none"}>
             {result ? formatEurosExact(result.price_net) : "—"}
           </Crossfade>
@@ -94,29 +94,29 @@ export function KpiSection({ workspace, state }: Props) {
         <p className="mt-1 text-sm text-muted">
           {result ? `Con una rebaja del ${rebate}.` : "Sin resultado todavía."}
         </p>
-        <p className="mt-1 flex flex-wrap items-center gap-1 text-xs text-muted">
+        <p className="kpi-source">
           <span>
-            Sobre el presupuesto de {pblNet ? formatEurosHeadline(pblNet) : "—"} sin {impuesto}
+            Presupuesto de salida: {pblNet ? formatEurosHeadline(pblNet) : "—"} sin {impuesto}.
             {state.pblMeta ? (
               <>
-                {" · "}
+                {" "}
                 <a
                   href={state.pblMeta.source_url}
                   target="_blank"
                   rel="noreferrer"
                   className="text-primary underline"
                 >
-                  Fuente oficial
+                  Anuncio oficial
                 </a>
               </>
             ) : null}
           </span>
           <SourceCitations citations={state.basisCitations} onSelect={state.openEvidence} emptyText="" />
         </p>
-      </Card>
-      <Card as="div" pad="sm">
-        <h3 className="mb-1 text-base font-semibold text-muted">Tu beneficio</h3>
-        <p data-testid="profit-net" className="tnum text-2xl font-bold">
+      </div>
+      <div className="kpi">
+        <h3 className="kpi-label">Tu beneficio</h3>
+        <p data-testid="profit-net" className="kpi-value tnum">
           <Crossfade key={result?.profit_net ?? "none"}>
             {result?.profit_net ? formatSignedEurosExact(result.profit_net) : "—"}
           </Crossfade>
@@ -128,13 +128,13 @@ export function KpiSection({ workspace, state }: Props) {
         </p>
         <p className="mt-1 text-sm text-muted">
           {result?.cost_net
-            ? `Coste: ${formatEurosExact(result.cost_net)}${state.companyName ? ` · ${state.companyName}` : ""}. ${state.companySynthetic ? "Es un dato de ejemplo." : "Es el coste declarado de tu empresa."}`
+            ? `Tu coste: ${formatEurosExact(result.cost_net)}${state.companyName ? ` (${state.companyName})` : ""}. ${state.companySynthetic ? "Es un dato de ejemplo." : "Es el coste que declaraste."}`
             : "Tu coste está sin determinar."}
         </p>
-      </Card>
-      <Card as="div" pad="sm">
-        <h3 className="mb-1 text-base font-semibold text-muted">Tus puntos por precio</h3>
-        <p data-testid="economic-score" className="tnum text-2xl font-bold">
+      </div>
+      <div className="kpi">
+        <h3 className="kpi-label">Tus puntos por precio</h3>
+        <p data-testid="economic-score" className="kpi-value tnum">
           <Crossfade key={result ? `${result.score.status}:${result.score.value ?? ""}` : "none"}>
             {result
               ? scoreDefined
@@ -152,18 +152,18 @@ export function KpiSection({ workspace, state }: Props) {
                 ? "Te faltan rivales por declarar."
                 : "Te faltan datos para calcularlos."}
         </p>
-        <p className="mt-1 flex flex-wrap items-center gap-1 text-xs text-muted">
+        <p className="kpi-source">
           <span>
-            Fórmula del pliego, máximo {result ? formatMaxPoints(result.score.max_points) : "—"} puntos:{" "}
+            Fórmula del pliego, hasta {result ? formatMaxPoints(result.score.max_points) : "—"} puntos.
           </span>
           <SourceCitations citations={state.ruleCitations} onSelect={state.openEvidence} />
         </p>
-      </Card>
-      <Card as="div" pad="sm" data-testid="anomaly-card" className={flagged ? "border border-alert bg-warn-bg" : undefined}>
-        <h3 className="mb-1 text-base font-semibold text-muted">
-          {flagged && <span aria-hidden="true">⚠︎ </span>}¿Oferta sospechosamente baja?
+      </div>
+      <div data-testid="anomaly-card" className={flagged ? "kpi kpi-flagged bg-warn-bg" : "kpi"}>
+        <h3 className="kpi-label">
+          {flagged && <span aria-hidden="true">⚠︎ </span>}¿Tu oferta parece sospechosamente baja?
         </h3>
-        <p data-testid="anomaly-status" className="text-2xl font-bold">
+        <p data-testid="anomaly-status" className="kpi-value">
           <Crossfade key={result ? result.anomaly.status : "none"}>
             {result ? anomalyVerdictEs(result.anomaly.status) : "—"}
           </Crossfade>
@@ -211,11 +211,11 @@ export function KpiSection({ workspace, state }: Props) {
         <p className="mt-1 text-sm text-muted">
           La ley la llama presunción de anormalidad (art. 149 LCSP).
         </p>
-        <p className="mt-1 flex flex-wrap items-center gap-1 text-xs text-muted">
-          <span>Regla del pliego (PCAP): </span>
+        <p className="kpi-source">
+          <span>Regla del pliego de condiciones (PCAP).</span>
           <SourceCitations citations={state.anomalyCitations} onSelect={state.openEvidence} />
         </p>
-      </Card>
+      </div>
     </section>
   );
 }

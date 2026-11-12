@@ -36,7 +36,7 @@ test("E12 hostile HTML is inert and missing bytes fail softly", async ({ page })
   expect(html).toContain("&lt;script&gt;");
 
   await openTab(page, "Requisitos");
-  await page.getByTestId("requirement-tech-services").getByRole("button", { name: /Ver página 6 en el pliego/ }).click();
+  await page.getByTestId("requirement-tech-services").getByRole("button", { name: /Página 6: ver cita/ }).click();
   await expect(page.getByTestId("evidence-drawer")).toContainText(
     "No puedes descargar el PDF original desde aquí. Consúltalo en la web oficial o usa el texto de esta página."
   );
