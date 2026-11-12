@@ -6,6 +6,8 @@ BidLab is a local-first assistant for small firms that bid on public contracts i
 
 The interface is designed first for the people who actually make these decisions in small firms, many of them over 60: large type, AAA contrast, big targets, plain Spanish, and voice.
 
+Built in nine days (26 October – 3 November 2026) for the Meta AI Developer Hackathon. It is a working local prototype, not a hosted product.
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-2748b8.svg)](LICENSE)
 
 ![BidLab pricing lab on a real tender from Tías (Lanzarote)](docs/demo/02-precio.png)
