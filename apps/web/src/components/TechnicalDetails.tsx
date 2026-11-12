@@ -75,14 +75,14 @@ export function TechnicalDetails({ items, title = "Detalles técnicos", classNam
   };
 
   return (
-    <details className={clsx("group rounded-lg border border-border bg-surface", className)}>
-      <summary className="flex min-h-[48px] cursor-pointer list-none items-center gap-2 px-4 py-2 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+    <details className={clsx("group border-t border-line py-0", className)}>
+      <summary className="flex min-h-[48px] cursor-pointer list-none items-center gap-2 py-2 text-base font-bold text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
         <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">
           ▸
         </span>
         {title}
       </summary>
-      <div className="border-t border-border px-4 py-3">
+      <div className="rounded-md bg-surface px-4 py-3">
         {items.length === 0 ? (
           <p className="text-sm text-muted">Sin detalles técnicos disponibles.</p>
         ) : (
@@ -95,7 +95,7 @@ export function TechnicalDetails({ items, title = "Detalles técnicos", classNam
                 <div key={`${item.label}-${index}`}>
                   <dt className="text-sm font-semibold text-ink">{item.label}</dt>
                   <dd className="mt-1 flex flex-wrap items-center gap-2">
-                    <code className="min-w-0 flex-1 break-all rounded bg-white px-2 py-1 text-sm text-ink">
+                    <code className="min-w-0 flex-1 break-all rounded border border-line bg-white px-2 py-1 text-sm text-ink">
                       {item.value}
                     </code>
                     {copyable && (

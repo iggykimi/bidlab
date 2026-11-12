@@ -203,7 +203,7 @@ export function WorkspacePage() {
     return (
       <main id="main" className="wrap">
         <p className="backrow">
-          <Link to="/">← Volver a mis licitaciones</Link>
+          <Link to="/">Volver a tus licitaciones</Link>
         </p>
         <Alert className="mt-4" title={errorCode(error) ?? undefined}>
           {errorEs(error, "No pudimos cargar la licitación. Vuelve a intentarlo en unos segundos.")}
@@ -226,59 +226,48 @@ export function WorkspacePage() {
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:bg-white focus:p-2">
         Saltar al contenido
       </a>
-      {/* Reading order an older user expects: where am I (body), what is it
-       * (title), the three facts that frame it (data origin, file, budget).
-       * The way back is a quiet link: the top bar already offers it. */}
-      <div className="workhead">
-        <p className="backrow">
-          <Link to="/">← Volver a mis licitaciones</Link>
-        </p>
-        <p className="eyebrow">{tender.contracting_body}</p>
+      {/* Reading order an older user expects: where am I, who publishes it,
+       * what it is, then three labelled facts. Example data is named once,
+       * right under them, in words. */}
+      <header className="workhead">
+        <nav aria-label="Estás aquí" className="crumbs backrow">
+          <Link to="/">Tus licitaciones</Link>
+          <span aria-hidden="true">›</span>
+          <span>Expediente {tender.external_id}</span>
+        </nav>
+        <p className="body">{tender.contracting_body}</p>
         <h1 id="tender-title" data-testid="tender-title" tabIndex={-1}>
           {tender.title}
         </h1>
-        <p className="muted small workhead-meta">
-          {mode ? (
-            <>
-              <DemoBadge mode={badgeMode} />{" "}
-            </>
+        <dl className="filefacts">
+          <div>
+            <dt>Presupuesto de salida</dt>
+            <dd className="tnum">
+              {lineaPresupuestoCorta(tender.pbl_net, tender.pbl_gross, scope?.basis.tax_kind ?? "unknown")}
+            </dd>
+          </div>
+          {scope ? (
+            <div>
+              <dt>Qué se licita</dt>
+              <dd>{scope.label}</dd>
+            </div>
           ) : null}
-          Expediente {tender.external_id}
-          {scope ? ` · ${scope.label}` : ""} ·{" "}
-          {lineaPresupuestoCorta(tender.pbl_net, tender.pbl_gross, scope?.basis.tax_kind ?? "unknown")}
-        </p>
-        <details className="workhead-details">
-          <summary>Más detalles del expediente</summary>
-          <dl className="mt-2 grid gap-1 text-sm">
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">Órgano</dt>
-              <dd>{tender.contracting_body}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">Expediente</dt>
-              <dd>{tender.external_id}</dd>
-            </div>
-            {scope ? (
-              <div className="flex justify-between gap-4">
-                <dt className="text-muted">Ámbito</dt>
-                <dd>{scope.label}</dd>
-              </div>
-            ) : null}
-            <div className="flex justify-between gap-4">
-              <dt className="text-muted">Presupuesto de salida</dt>
-              <dd className="tnum">
-                {lineaPresupuestoCorta(tender.pbl_net, tender.pbl_gross, scope?.basis.tax_kind ?? "unknown")}
+          {mode && badgeMode !== "demo" ? (
+            <div>
+              <dt>Origen de los datos</dt>
+              <dd>
+                <DemoBadge mode={badgeMode} />
               </dd>
             </div>
-          </dl>
-        </details>
-      </div>
-
-      {badgeMode === "demo" && (
-        <p data-testid="demo-banner" className="mb-2 rounded-lg border border-alert bg-warn-bg p-2 text-sm">
-          Datos de ejemplo. Los precios de los rivales y tu coste son inventados para que puedas probar.
-        </p>
-      )}
+          ) : null}
+        </dl>
+        {badgeMode === "demo" && (
+          <p data-testid="demo-banner" className="example-note">
+            <DemoBadge mode={badgeMode} />
+            <span>Los precios de los rivales y tu coste son inventados para que puedas probar.</span>
+          </p>
+        )}
+      </header>
 
       <div className="workgrid">
         <nav aria-label="Pasos del expediente" className="steps">

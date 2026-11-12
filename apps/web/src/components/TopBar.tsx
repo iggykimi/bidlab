@@ -3,9 +3,10 @@
 // Links point only at real routes; there is no help page to invent.
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export function TopBar() {
+  const { pathname } = useLocation();
   const [large, setLarge] = useState(
     () => document.documentElement.classList.contains("font-large")
   );
@@ -23,30 +24,38 @@ export function TopBar() {
       </a>
       <header className="top">
         <Link to="/" className="brand">
-          <span className="mark">B</span> BidLab
+          <span className="mark" aria-hidden="true">B</span>
+          <span className="brand-name" translate="no">BidLab</span>
         </Link>
-        <Link to="/" className="quiet">
-          Licitaciones
+        <Link to="/" className="quiet" aria-current={pathname === "/" ? "page" : undefined}>
+          Tus licitaciones
+        </Link>
+        <Link
+          to="/nueva-licitacion"
+          className="quiet secondary"
+          aria-current={pathname === "/nueva-licitacion" ? "page" : undefined}
+        >
+          Nueva licitación
         </Link>
         <span className="grow" aria-hidden="true" />
         <button
           type="button"
           id="font"
           aria-pressed={large}
-          title="Aumenta el tamaño de letra"
+          title="Agranda todo el texto de BidLab"
           onClick={toggleFont}
         >
-          Letra más grande · Aa
+          <span aria-hidden="true" className="font-glyph">Aa</span> Letra grande
         </button>
-        <Link to="/nueva-licitacion" className="quiet secondary">
-          Nueva licitación
-        </Link>
       </header>
       {/* Trust statement first, in plain words: an older user's first
-       * question about an AI tool is "where do my papers go?". */}
-      <div className="disclosure">
-        Todo se guarda en tu ordenador. La IA de Meta solo lee un pliego si tú lo autorizas.
-      </div>
+       * question about an AI tool is "where do my papers go?". Inside a
+       * tender the answer is already given; the header there stays short. */}
+      {!pathname.startsWith("/tenders/") && (
+        <div className="disclosure">
+          Todo se guarda en tu ordenador. La IA de Meta solo lee un pliego si tú lo autorizas.
+        </div>
+      )}
     </>
   );
 }
