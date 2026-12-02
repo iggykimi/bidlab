@@ -32,7 +32,7 @@ Spain publishes thousands of tenders a year on the Plataforma de Contratación d
 | 5. Try prices | Precio | Slider and curve: price, profit, points and abnormal-offer risk from the Python engine. Ask by voice: «¿y si bajo un 12 %?» |
 | 6. Compare and decide | Informe | Saved trials side by side, Pareto frontier, a printable decision record with sources. |
 
-Screens: [two-minute tour](docs/demo/README.md).
+Screens and video: [two-minute screenshot tour](docs/demo/README.md) · [180-second demo video as code (Playwright + Remotion)](video/README.md).
 
 ## How BidLab uses Meta
 
