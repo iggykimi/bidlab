@@ -1,8 +1,10 @@
-# BidLab
+# BidLab · Spanish public tender analysis and bid pricing
 
-**From a Spanish public-tender PDF to a bid price you can defend.**
+Compare bid prices for Spanish public contracts before submitting an offer. BidLab links tender requirements to the original PDF pages and shows how each price affects points, profit and the threshold for an abnormally low bid.
 
-BidLab is a local-first assistant for small firms that bid on public contracts in Spain. Meta's **Muse Spark** reads the tender (text and page image) and proposes requirements with exact page citations. A person approves them. A deterministic Python engine then computes price, points and the abnormally-low-offer rule, and every figure in the final report points back to its page.
+**En español.** Analiza pliegos de licitaciones públicas, revisa los requisitos y compara la puntuación y el margen de varias ofertas. Puedes probar el ejemplo de Tías sin claves de API.
+
+The offline demo runs locally. Optionally, Meta’s **Muse Spark** reads text and page images to propose requirements for human review. A deterministic Python engine calculates the scores after review.
 
 The interface is designed first for the people who actually make these decisions in small firms, many of them over 60: large type, AAA contrast, big targets, plain Spanish, and voice.
 
